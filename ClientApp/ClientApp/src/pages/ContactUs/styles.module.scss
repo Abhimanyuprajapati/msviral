@@ -1,0 +1,172 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+  padding-top: 0;
+  background-color: #f6f6f6;
+  align-items: center;
+  //   padding: 12px;
+  border-radius: 16px;
+}
+
+.wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  padding-top: 0;
+}
+
+.header {
+  width: 100%;
+  position: relative;
+  background-image: url('https://megamap.azureedge.net/megamap/contact_us_bg.png');
+  background-size: cover;
+  padding: 48px;
+  display: flex;
+  align-items: center;
+
+  img {
+    width: 100%;
+  }
+}
+
+.text {
+  //   position: absolute;
+  //   top: 20%;
+  //   left: 20%;
+  color: white;
+
+  &>p:first-child {
+    font-size: 46px !important;
+    font-weight: normal;
+  }
+
+  &>p:last-child {
+    font-size: 26px !important;
+  }
+}
+
+.lighterText {
+  font-weight: 350 !important;
+}
+
+.bolderText{
+  font-weight: 700 !important;
+}
+
+.contactCardContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10vw;
+  flex: 1;
+}
+
+.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+
+  &:last-child {
+    margin-top: 27px;
+  }
+
+  div {
+    text-align: center;
+    color: #013164;
+    font-size: 28px !important;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    p {
+      font-size: 20px !important;
+    }
+
+    & a,
+    p:not(:first-child) {
+      font-weight: normal;
+      font-size: 20px !important;
+      color: #013164 !important;
+      text-decoration: unset;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.contactDetails {
+  &:hover {
+    text-decoration: underline;
+    font-size: 16px !important;
+  }
+}
+
+@media screen and (max-width: 1600px) {
+  .contactCardContainer {
+    gap: 7vw;
+  }
+}
+
+@media screen and (max-width: 1400px) {
+  .text {
+    color: white;
+
+    &>p:first-child {
+      font-size: 46px !important;
+    }
+
+    &>p:last-child {
+      font-size: 28px !important;
+    }
+  }
+
+  .contactCardContainer {
+    gap: 5vw;
+  }
+}
+
+@media screen and (max-width: 1400px) {
+  .text {
+    color: white;
+
+    &>p:first-child {
+      font-size: 46px !important;
+    }
+
+    &>p:last-child {
+      font-size: 24px !important;
+    }
+  }
+
+  .contactCardContainer {
+    gap: 4vw;
+  }
+
+  .card {
+    div {
+      p {
+        font-size: 24px !important;
+        margin-bottom: 0 !important;
+        line-height: unset !important;
+      }
+
+      & a,
+      p:not(:first-child) {
+        font-size: 16px !important;
+        margin-bottom: 0 !important;
+        line-height: unset !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.modal-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(21, 21, 21, 0.6);
+  z-index: 10001;
+
+  .modal {
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    width: auto;
+    max-width: 1200px;
+    padding: 6px;
+    position: relative;
+    z-index: 10002;
+
+    .close {
+      background-color: white;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      @include font(SegoeUISemibold, $lg, $theme_color1);
+
+      &:focus,
+      &:active {
+        outline: none;
+        border: 1px solid black;
+      }
+    }
+  }
+}

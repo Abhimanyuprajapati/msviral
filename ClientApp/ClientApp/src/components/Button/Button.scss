@@ -1,0 +1,21 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.button {
+  border: 1px solid transparent;
+  background-color: $theme_color1;
+  @include font(null, $md, white);
+
+
+  &:focus,
+  &:hover,
+  &:active {
+    outline: none;
+    border: 1px solid black;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}

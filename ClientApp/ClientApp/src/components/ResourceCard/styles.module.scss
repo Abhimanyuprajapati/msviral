@@ -1,0 +1,28 @@
+.fileContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.file {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0;
+  overflow: hidden;
+
+  img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: unset !important;
+    font-weight: 600;
+
+    &:hover {
+      color: #0070bc !important;
+      text-decoration: underline !important;
+    }
+  }
+}

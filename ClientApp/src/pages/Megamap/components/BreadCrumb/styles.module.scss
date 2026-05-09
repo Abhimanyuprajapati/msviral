@@ -1,0 +1,41 @@
+.bread-crumb {
+  height: 36px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  color: #196190;
+  // font-weight: 600;
+  font-size: 14px;
+  white-space: break-spaces;
+  gap: 4px;
+  // text-transform: capitalize;
+
+  & > span {
+    white-space: break-spaces;
+  }
+
+  // justify-content: center;
+}
+
+.active-bread-crumb {
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.homeIcon {
+  margin-top: 4px;
+  cursor: pointer;
+  height: 26px;
+}
+
+.breadCrumbFilter {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}

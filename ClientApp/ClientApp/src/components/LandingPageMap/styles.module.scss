@@ -1,0 +1,120 @@
+.contentContainer {
+  width: calc(100% - 40px);
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.container {
+  background-color: transparent;
+  background-size: cover;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Segoe UI";
+  overflow: hidden;
+}
+
+.contentWrapper {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.snackableMapWrapper {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.chatClosedSnackableMapWrapper{
+ position: relative;
+  flex: 1;
+  width: 77%;
+  height: 100%;
+  margin: 0;
+}
+
+.mapImage {
+  width: 100%;
+  display: block;
+  height: stretch;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.chatBotWrapper {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 400px;
+  max-width: calc(100vw - 40px);
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 1400px) {
+  .chatBotWrapper {
+    width: 350px;
+  }
+}
+
+.chatbotIcon {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  z-index: 999;
+  transition: transform 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.1);
+  }
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .contentContainer {
+    &.withChatbot {
+      padding-right: 0;
+    }
+  }
+  
+  .contentWrapper {
+    flex-direction: column;
+  }
+  
+  .chatBotWrapper {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 20px;
+  }
+  
+  .chatbotIcon {
+    right: 15px;
+    bottom: 15px;
+    width: 50px;
+    height: 50px;
+  }
+}
+

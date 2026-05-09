@@ -1,0 +1,2674 @@
+
+
+
+// date 26 - 25
+
+
+// useEffect(() => {
+//   if (!answerMessages || answerMessages.length === 0) return;
+
+//   const normalizedMessages = answerMessages.map((m) => (m ?? "").toString().trim());
+//   const messagesKey = `${normalizedMessages.join("|")}|${suggestedQuestion || ""}`;
+
+//   if (processedAnswerRef.current === messagesKey) return;
+//   processedAnswerRef.current = messagesKey;
+//   isProcessingQueueRef.current = true;
+
+//   setMessages((old) => old.filter((msg) => !msg.typingIndicator));
+
+//   answerMessages.forEach((messageText, index) => {
+//     const baseDelay = index * 1000;
+
+//     setTimeout(() => {
+//       setMessages((old) => {
+//         const withoutTyping = old.filter((msg) => !msg.typingIndicator);
+//         // const messageTextTrimmed = (messageText ?? "").toString().trim();
+
+//         //  Check if this is an agent connection message
+//         // const isAgentConnection = Object.keys(AGENT_VIDEO_MAP).some((agent) =>
+//         //   messageTextTrimmed.toLowerCase().includes(agent)
+//         // );
+
+//         //  Only apply duplicate check for NON-agent-connection messages
+//         // if (!isAgentConnection) {
+//         //   const recentBot = withoutTyping.slice(-8).filter((m) => m?.author === AUTHORS[0]);
+//         //   if (recentBot.some((m) => (m?.text ?? "").toString().trim() === messageTextTrimmed)) {
+//         //     return withoutTyping;
+//         //   }
+//         // }
+
+//         let suggestedActions = [];
+//         const isLastMessage = index === answerMessages.length - 1;
+
+//         if (isLastMessage && suggestedQuestion) {
+//           suggestedActions = [{ type: "reply", value: suggestedQuestion }];
+//         }
+
+//         let finalText = messageText;
+
+//         return [
+//           ...withoutTyping,
+//           {
+//             author: AUTHORS[0],
+//             text: finalText,
+//             suggestedActions,
+//             timestamp: new Date(),
+//           },
+//         ];
+//       });
+
+//       if (index === answerMessages.length - 1) {
+//         setTimeout(() => {
+//           dispatch(setAnswerMessages([]));
+//           dispatch(setAnswer(""));
+//           isProcessingQueueRef.current = false;
+//         }, 500);
+//       }
+//     }, baseDelay);
+//   });
+// }, [answerMessages, suggestedQuestion, dispatch, history, count]);
+
+// Optional: Keep this check but reset ref on new user input (see Option 1 above)
+// const normalizedMessages = answerMessages.map((m) => (m ?? "").toString().trim());
+// const messagesKey = `${normalizedMessages.join("|")}|${suggestedQuestion || ""}`;
+// if (processedAnswerRef.current === messagesKey) return;
+// processedAnswerRef.current = messagesKey;
+
+// Get video URL based on agent_used from API response
+// const getAgentVideoUrl = (agentUsed) => {
+//   if (!agentUsed || typeof agentUsed !== "string") return allAnimatingVideo;
+//   const key = agentUsed.toLowerCase().trim();
+//   return AGENT_VIDEO_MAP[key] || allAnimatingVideo;
+// };
+
+// Custom message template with agent connection handling
+// const MessageTemplate = (props) => {
+//   if (props.item.typingIndicator) {
+//     return (
+//       <div className={`k-chat-bubble ${styles.typingIndicator}`} key={props.item?.id}>
+//         <div className={styles.typingDots}>
+//           <span></span><span></span><span></span>
+//         </div>
+//       </div>
+//     );
+//   }
+
+//   const messageText = props.item.text || "";
+
+//   // Check if this is an agent connection message (agent_used value)
+//   const isAgentConnection = Object.keys(AGENT_VIDEO_MAP).some((agent) =>
+//     messageText.toLowerCase().includes(agent)
+//   );
+
+//   if (isAgentConnection) {
+//     const videoUrl = getAgentVideoUrl(messageText);
+//     const displayText = formatAgentConnection(messageText);
+
+//     return (
+//       <div className="k-chat-bubble" key={props.item?.id}>
+//         <div dangerouslySetInnerHTML={{ __html: displayText }} />
+//         <div className={styles.agentConnectionGif}>
+//           <div className={styles.gifContainer}>
+//             <LoopingVideoPlayer
+//               src={videoUrl}
+//               onClick={() => {
+//                 setSelectedGifUrl(videoUrl);
+//                 setIsGifModalOpen(true);
+//               }}
+//               className={styles.gifImage}
+//             />
+//             <div
+//               className={styles.zoomIcon}
+//               onClick={() => {
+//                 setSelectedGifUrl(videoUrl);
+//                 setIsGifModalOpen(true);
+//               }}
+//             >
+//               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+//                 <path d="M8 3H5C3.89543 3 3 3.89543 3 5V8M21 8V5C21 3.89543 20.1046 3 19 3H16M16 21H19C20.1046 21 21 20.1046 21 19V16M3 16V19C3 20.1046 3.89543 21 5 21H8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+//               </svg>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//     );
+//   }
+
+//   return props.item.text ? (
+//     <div className="k-chat-bubble" key={props.item?.id}>
+//       <div dangerouslySetInnerHTML={{ __html: props.item.text }} />
+//     </div>
+//   ) : null;
+// };
+
+//   const MessageTemplate = (props) => {
+//   if (props.item.typingIndicator) {
+//     return (
+//       <div className={`k-chat-bubble ${styles.typingIndicator}`} key={props.item?.id}>
+//         <div className={styles.typingDots}>
+//           <span></span><span></span><span></span>
+//         </div>
+//       </div>
+//     );
+//   }
+
+//   const messageText = props.item.text || "";
+
+//   //  Improved agent detection with safer matching
+//   const isAgentConnection = Object.keys(AGENT_VIDEO_MAP).some((agent) =>
+//     messageText.toLowerCase().trim() === agent.toLowerCase().trim() ||
+//     messageText.toLowerCase().includes(agent.toLowerCase().replace(/_/g, " "))
+//   );
+
+//   if (isAgentConnection) {
+//     const videoUrl = getAgentVideoUrl(messageText);
+//     const displayText = formatAgentConnection(messageText);
+
+//     return (
+//       <div className="k-chat-bubble" key={props.item?.id}>
+//         <div dangerouslySetInnerHTML={{ __html: displayText }} />
+//         <div className={styles.agentConnectionGif}>
+//           {/* ... your existing GIF/video code ... */}
+//         </div>
+//       </div>
+//     );
+//   }
+
+//   return props.item.text ? (
+//     <div className="k-chat-bubble" key={props.item?.id}>
+//       <div dangerouslySetInnerHTML={{ __html: props.item.text }} />
+//     </div>
+//   ) : null;
+// };
+
+// Process answerMessages sequentially (from orchestrator response)
+//   useEffect(() => {
+//     if (!answerMessages || answerMessages.length === 0) return;
+
+//     const normalizedMessages = answerMessages.map((m) => (m ?? "").toString().trim());
+//     const messagesKey = `${normalizedMessages.join("|")}|${suggestedQuestion || ""}`;
+
+//     if (processedAnswerRef.current === messagesKey) return;
+//     processedAnswerRef.current = messagesKey;
+//     isProcessingQueueRef.current = true;
+
+//     // Remove typing indicator
+//     setMessages((old) => old.filter((msg) => !msg.typingIndicator));
+//     answerMessages.forEach((messageText, index) => {
+//   const baseDelay = index * 1000;
+
+//   setTimeout(() => {
+//     setMessages((old) => {
+//       const withoutTyping = old.filter((msg) => !msg.typingIndicator);
+//       const messageTextTrimmed = (messageText ?? "").toString().trim();
+
+//       // Prevent duplicates
+//       const recentBot = withoutTyping.slice(-8).filter((m) => m?.author === AUTHORS[0]);
+//       if (recentBot.some((m) => (m?.text ?? "").toString().trim() === messageTextTrimmed)) {
+//         return withoutTyping;
+//       }
+
+//       //  Build suggested actions for LAST message only
+//       let suggestedActions = [];
+//       const isLastMessage = index === answerMessages.length - 1;
+
+//       if (isLastMessage && suggestedQuestion) {
+//         suggestedActions = [{ type: "reply", value: suggestedQuestion }];
+//       }
+
+//       // Render assets/links if present in message
+//       let finalText = messageText;
+//       // ... (your existing link formatting logic)
+
+//       return [
+//         ...withoutTyping,
+//         {
+//           author: AUTHORS[0],
+//           text: finalText,
+//           suggestedActions,
+//           timestamp: new Date(),
+//         },
+//       ];
+//     });
+
+//     // Clear queue on last message
+//     if (index === answerMessages.length - 1) {
+//       setTimeout(() => {
+//         dispatch(setAnswerMessages([]));
+//         dispatch(setAnswer(""));
+//         isProcessingQueueRef.current = false;
+//       }, 500);
+//     }
+//   }, baseDelay);
+// });
+
+//   }, [answerMessages, suggestedQuestion, dispatch, history, count]);
+
+// Format agent connection display text
+// const formatAgentConnection = (agentUsed) => {
+//   const mappings = {
+//     megamapchatbot_prod_agent: "Connecting to Demo Agent…",
+//     whiteboard_api_agent: "Connecting to Whiteboard Agent…",
+//     poc_accelerator_agent: "Connecting to PoC Agent…",
+//     dataandairesources_agent: "Connecting to CAIP TV Agent…",
+//     labcopilot_agent: "Connecting to hands-on lab Agent…",
+//   };
+//   const key = agentUsed?.toLowerCase()?.trim();
+//   return mappings[key] || `Connecting to ${agentUsed}…`;
+// };
+
+// date 26 - 25
+
+
+
+
+
+ // chatbot page 
+
+
+    // Handle seller_response click flow
+    // if (isSellerResponse && agentResponse?.message) {
+    //   dispatch(setSellerResponse(null));
+    //   dispatch(setAgentResponse(null));
+    //   setTimeout(() => {
+    //     setMessages((old) => [
+    //       ...old,
+    //       {
+    //         author: AUTHORS[0],
+    //         text: agentResponse.message,
+    //         suggestedActions: suggestedQuestion ? [{ type: "reply", value: suggestedQuestion }] : [],
+    //         timestamp: new Date(),
+    //       },
+    //     ]);
+    //   }, 1000);
+    //   return;
+    // }
+
+
+  // Auto-switch tabs based on available content
+  // useEffect(() => {
+  //   if (bicepTemplateUrl && activeTab !== "bicep") setActiveTab("bicep");
+  // }, [bicepTemplateUrl, activeTab]);
+
+  // useEffect(() => {
+  //   if (responseVideoAsset && activeTab !== "video") setActiveTab("video");
+  // }, [responseVideoAsset, activeTab]);
+
+
+    // Handle auto-navigation for connecting messages
+        // if (typeof messageText === "string") {
+        //   const lowerMsg = messageText.toLowerCase();
+        //   console.log("lowerMsg ", lowerMsg);
+          // const navMap = {
+          //   whiteboard_api_agent: "/map?menu=technical-whiteboards",
+          //   megamapchatbot_prod_agent: "/map?menu=azure-hero-demos",
+          //   poc_accelerator_agent: "/map?menu=dream-poc-accelerators",
+          //   dataandairesources_agent: "/map?menu=technical-events",
+          //   labcopilot_agent: "/map?menu=dream-hands-on-labs",
+          // };
+
+          // for (const [agent, route] of Object.entries(navMap)) {
+          //   if (lowerMsg.includes(agent)) {
+          //     setTimeout(() => {
+          //       const menuMap = {
+          //         "technical-whiteboards": "technical-whiteboards",
+          //         "azure-hero-demos": "azure-hero-demos",
+          //         "dream-poc-accelerators": "dream-poc-accelerators",
+          //         "technical-events": "technical-events",
+          //         "dream-hands-on-labs": "dream-hands-on-labs",
+          //       };
+          //       dispatch(setSelectedMenuItem({ key: menuMap[route.split("=")[1]], keyPath: [route.split("=")[1]] }));
+          //       history.replace(route);
+          //     }, 1000);
+          //     break;
+          //   }
+          // }
+        // }
+
+
+        {/* Right Panel Tabs */}
+        {/* {(bicepTemplateUrl || demoResourceData || responseVideoAsset) && (
+          <div className={styles.rightPanel}>
+            <div className={styles.tabHeader}>
+              {responseVideoAsset && (
+                <button className={`${styles.tabButton} ${activeTab === "video" ? styles.active : ""}`} onClick={() => setActiveTab("video")}>Video</button>
+              )}
+              {bicepTemplateUrl && (
+                <button className={`${styles.tabButton} ${activeTab === "bicep" ? styles.active : ""}`} onClick={() => setActiveTab("bicep")}>Bicep Templates</button>
+              )}
+              {demoResourceData && (
+                <button className={`${styles.tabButton} ${activeTab === "resources" ? styles.active : ""}`} onClick={() => setActiveTab("resources")}>Resources</button>
+              )}
+            </div>
+            <div className={styles.tabContent}>
+              {activeTab === "video" && responseVideoAsset?.url && (
+                <div className={styles.videoTabContent}>
+                  <div className={styles.tabHeaderInfo}><p>{responseVideoAsset.label}</p></div>
+                  <div className={styles.videoPlayerWrapper}>
+                    <Video id={`response-video-${responseVideoAsset.url?.replace(/[^a-zA-Z0-9]/g, "-").substring(0, 40)}`} src={responseVideoAsset.url} autoPlay={true} height="100%" />
+                  </div>
+                </div>
+              )}
+              {activeTab === "bicep" && bicepTemplateUrl && (
+                <div className={styles.bicepTabContent}>
+                  <div className={styles.tabHeaderInfo}>
+                    <p>Bicep templates are available. You can browse and download them below.</p>
+                    <a href={bicepTemplateUrl} target="_blank" rel="noopener noreferrer" className={styles.downloadLink}>📦 Download ZIP from SharePoint</a>
+                  </div>
+                  <div className={styles.bicepTabSplit}>
+                    <div className={styles.fileManagerSection}>
+                      <FileManager bicepTemplateUrl={bicepTemplateUrl} embedded={true} />
+                    </div>
+                    <div className={styles.chatSection}>
+                      <div className={styles.chatHeader}>
+                        <div className={styles.headerTitle}>
+                          <h5><strong>CAIP Tech Experiences Copilot Preview</strong></h5>
+                          <span>Powered by Azure OpenAI Service</span>
+                        </div>
+                        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                          <div className={styles.resetIcon} onClick={handleReset} title="Reset Chat">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M1 4V10H7M23 20V14H17M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14L18.36 18.36A9 9 0 0 1 3.51 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                      <div className={styles.chatInTab}>
+                        <Chat user={AUTHORS[1]} messageTemplate={MessageTemplate} messages={messages} placeholder="Type a message..." onMessageSend={addNewMessage} messageBox={customMessage} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {activeTab === "resources" && demoResourceData && (
+                <div className={styles.resourcesTabContent}>
+                  <div className={styles.resourceList}>
+                    {demoResourceData.demoDownloadLink && <a href={demoResourceData.demoDownloadLink} target="_blank" rel="noopener noreferrer" className={styles.resourceLink}>📦 Demo Download</a>}
+                    {demoResourceData.clickByClickDemo && <a href={demoResourceData.clickByClickDemo} target="_blank" rel="noopener noreferrer" className={styles.resourceLink}>🖱️ Click by Click Demo</a>}
+                    {demoResourceData.demoScript && <a href={demoResourceData.demoScript} target="_blank" rel="noopener noreferrer" className={styles.resourceLink}>📄 Demo Script</a>}
+                    {demoResourceData.demoVideo && <a href={demoResourceData.demoVideo} target="_blank" rel="noopener noreferrer" className={styles.resourceLink}>🎥 Demo Video</a>}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )} */}
+
+
+
+
+
+// import { useContext, useEffect, useState, useRef } from "react";
+// import { Chat } from "@progress/kendo-react-conversational-ui";
+// import { DemosContext } from "../../context/demosContext";
+// import styles from "./styles.module.scss";
+// import { useMic } from "../../hooks/useMic";
+// import MicIcon from "../../assets/icons/mic.svg";
+// import SVG from "react-inlinesvg";
+// import closeIcon from "../../assets/icons/close-chat-icon.svg";
+// import { AUTHORS } from "../../slices/demo";
+// import { useDispatch, useSelector } from "react-redux";
+// import {
+//   setAnswer,
+//   setAnswerMessages,
+//   setSuggestedQuestion,
+//   setSellerResponse,
+//   setAgentResponse,
+//   setNextAgent,
+//   setIsChatOpen,
+//   setBicepTemplateUrl,
+//   setResponseVideoAsset,
+// } from "../../slices";
+// import { setSelectedMenuItem } from "../../slices/nav";
+// import { useHistory, useLocation } from "react-router-dom";
+// import FileManager from "../../pages/FileManager";
+// import { Video } from "../MKPlayer";
+// // Import video files
+// import firstAnimatingVideo from "../../assets/gifs/1st_Animating.mp4";
+// import secondAnimatingVideo from "../../assets/gifs/2nd_Animating.mp4";
+// import thirdAnimatingVideo from "../../assets/gifs/3rd_Animating.mp4";
+// import fourthAnimatingVideo from "../../assets/gifs/4th_Animating.mp4";
+// import fifthAnimatingVideo from "../../assets/gifs/5th_Animating.mp4";
+// import allAnimatingVideo from "../../assets/gifs/All_Animating.mp4";
+
+// const { QUESTIONS_FOR_DEMOS, QUESTIONS_FOR_SHORTS, QUESTIONS_FOR_VIDEOS } =
+//   window.config;
+
+// // When seller_response has this label (type: user_input), end conversation with no suggested/predefined questions
+// const CLOSING_SELLER_MESSAGE =
+//   "Thanks for the AI-augmented support throughout the entire sales journey. This has been incredibly helpful.";
+// const isClosingSellerResponse = (sr) =>
+//   sr?.type === "user_input" &&
+//   sr?.label?.trim() === CLOSING_SELLER_MESSAGE.trim();
+
+// // Mapping of agent types to their corresponding video files
+// const AGENT_VIDEO_MAP = {
+//   "demo agent": firstAnimatingVideo,
+//   "whiteboard agent": secondAnimatingVideo,
+//   "lab agent": thirdAnimatingVideo,
+//   "lab copilet agent": thirdAnimatingVideo,
+//   "poc agent": fourthAnimatingVideo,
+//   "caip tv agent": fifthAnimatingVideo,
+// };
+
+// // Function to get video URL based on agent connection message
+// const getAgentVideoUrl = (messageText) => {
+//   if (!messageText || typeof messageText !== "string") {
+//     return null;
+//   }
+
+//   const lowerMessage = messageText.toLowerCase();
+
+//   // this is from real bot response
+//   if (lowerMessage.includes("megamapchatbot_prod_agent")) {
+//     return firstAnimatingVideo;
+//   }
+//   if (lowerMessage.includes("whiteboard_api_agent")) {
+//     return secondAnimatingVideo;
+//   }
+
+//   if (lowerMessage.includes("poc_accelerator_agent")) {
+//     return fourthAnimatingVideo;
+//   }
+
+//   if (lowerMessage.includes("dataandairesources_agent")) {
+//     return fifthAnimatingVideo;
+//   }
+
+  
+//   if (lowerMessage.includes("labcopilot_agent")) {
+//     return thirdAnimatingVideo;
+//   }
+
+  
+
+//   // Check for specific agent types in order of specificity
+//   if (lowerMessage.includes("demo agent")) {
+//     return AGENT_VIDEO_MAP["demo agent"];
+//   }
+//   if (
+//     lowerMessage.includes("whiteboard api agent") ||
+//     lowerMessage.includes("whiteboard agent")
+//   ) {
+//     return AGENT_VIDEO_MAP["whiteboard agent"];
+//   }
+//   if (lowerMessage.includes("poc agent")) {
+//     return AGENT_VIDEO_MAP["poc agent"];
+//   }
+//   if (
+//     lowerMessage.includes("hands-on lab agent") ||
+//     lowerMessage.includes("hands on lab agent") ||
+//     lowerMessage.includes("lab agent") ||
+//     lowerMessage.includes("hands-on lab") ||
+//     lowerMessage.includes("hands on lab")
+//   ) {
+//     return AGENT_VIDEO_MAP["lab agent"];
+//   }
+//   if (
+//     lowerMessage.includes("caip tv agent") ||
+//     lowerMessage.includes("caip-tv-agent")
+//   ) {
+//     return AGENT_VIDEO_MAP["caip tv agent"];
+//   }
+
+//   // Fallback to default video if no match
+//   return allAnimatingVideo;
+// };
+
+// export const ChatBot = ({ messages, setMessages, questions, selectedMenu }) => {
+//   const {
+//     searchDemosViaOpenAI,
+//     searchVideosOpenAI,
+//     searchShortsOpenAI,
+//     searchViaOrchestrator,
+//     hardCoded,
+//   } = useContext(DemosContext);
+//   const {
+//     answer,
+//     answerMessages,
+//     suggestedQuestion,
+//     sellerResponse,
+//     agentResponse,
+//     nextAgent,
+//     filteredDemosLoading,
+//     filteredShortsLoading,
+//     bicepTemplateUrl,
+//     demoResourceData,
+//     responseVideoAsset,
+//   } = useSelector((state) => state.demo);
+
+//   console.log("answerMessages llllllll", answerMessages);
+//     console.log("answer 3333333", answer);
+//         console.log("suggestedQuestion 55555555", suggestedQuestion);
+//   const dispatch = useDispatch();
+//   const history = useHistory();
+//   const location = useLocation();
+
+//   // const lastQuestionRef = useRef(null);
+
+//   const [activeTab, setActiveTab] = useState("bicep");
+
+//   // Auto-switch to bicep tab when URL is detected, or to video tab when video asset is detected
+//   useEffect(() => {
+//     if (bicepTemplateUrl && activeTab !== "bicep") {
+//       setActiveTab("bicep");
+//     }
+//   }, [bicepTemplateUrl]);
+//   useEffect(() => {
+//     if (responseVideoAsset && activeTab !== "video") {
+//       setActiveTab("video");
+//     }
+//   }, [responseVideoAsset]);
+
+//   const [text] = useState("");
+//   const [isPressed, setIsPressed] = useState(false);
+//   const [isGifModalOpen, setIsGifModalOpen] = useState(false);
+//   const [selectedGifUrl, setSelectedGifUrl] = useState(null); // Keep name for backward compatibility, but stores video URL
+//   const timerRef = useRef(null);
+//   const processedAnswerRef = useRef(null);
+//   const chatContainerRef = useRef(null);
+//   const messageQueueRef = useRef([]);
+//   const isProcessingQueueRef = useRef(false);
+//   // const processedSuggestedQuestionRef = useRef(null);
+//   // Removed processedGifMessagesRef and gifTimersRef - GIFs now stay visible permanently
+
+//   const onTextSend = (text) => {
+//     addNewMessage(undefined, text);
+//   };
+
+//   const [sttFromMic] = useMic(text, onTextSend);
+
+//   const handleMouseDown = () => {
+//     setIsPressed(true);
+//     timerRef.current = setTimeout(() => {
+//       sttFromMic();
+//       // Perform the desired action when the button is held down
+//     }, 500); // Adjust the duration as needed
+//   };
+
+//   const handleMouseUp = () => {
+//     clearTimeout(timerRef.current);
+//     setIsPressed(false);
+//   };
+
+//   const [actions, setActions] = useState(
+//     questions?.map((q) => ({ type: "reply", value: q })),
+//   );
+
+//   const customMessage = (props) => {
+//     return (
+//       <>
+//         {props.messageInput}
+//         {props.sendButton}
+//         <div
+//           title="Hold to Speak"
+//           onMouseDown={handleMouseDown}
+//           onMouseUp={handleMouseUp}
+//           onMouseLeave={handleMouseUp}
+//           style={{ opacity: !isPressed ? 1 : 0.5, marginTop: 5 }}
+//         >
+//           <SVG src={MicIcon} className={styles.mic} />
+//         </div>
+//       </>
+//     );
+//   };
+
+//   const addNewMessage = async (e, text) => {
+//     const messageText = text ?? e?.message?.text?.trim();
+//     // Check if this is the seller_response being clicked
+//     const isSellerResponse =
+//       sellerResponse && messageText === sellerResponse.label;
+//     const userMessage = {
+//       author: AUTHORS[1],
+//       text: text ?? e?.message.text?.trim(),
+//       timestamp: new Date(),
+//     };
+//     const filteredSuggestedActions = actions.filter(
+//       (item) => item.value !== e?.message.text,
+//     );
+
+//     setActions(filteredSuggestedActions);
+//     setMessages((old) => {
+//       const updated = [...old, userMessage];
+
+//       // No longer showing connecting message here - it comes from API as agent_connection
+//       // Clear nextAgent if present (it will be set by API response if needed)
+//       if (nextAgent) {
+//         dispatch(setNextAgent(null));
+//       }
+
+//       return updated;
+//     });
+
+//     // If this is seller_response being clicked, show agent_response with 2 second delay
+//     if (isSellerResponse && agentResponse?.message) {
+//       // Clear seller_response and agent_response from state
+//       dispatch(setSellerResponse(null));
+//       dispatch(setAgentResponse(null));
+
+//       // Show agent_response.message as bot message with 2 second delay
+//       // Only show suggested questions if API provided one; otherwise show none to avoid repeating previous/defaults
+//       setTimeout(() => {
+//         setMessages((old) => {
+//           const suggestedActions = suggestedQuestion
+//             ? [{ type: "reply", value: suggestedQuestion }]
+//             : [];
+//           const updated = [
+//             ...old,
+//             {
+//               author: AUTHORS[0],
+//               text: agentResponse.message,
+//               suggestedActions,
+//               timestamp: new Date(),
+//             },
+//           ];
+//           return updated;
+//         });
+//       }, 1000); // 2 second delay before showing agent_response
+
+//       return; // Don't call API for seller_response clicks
+//     }
+
+//     // Use orchestrator for all chatbots - send all queries to API
+//     if (searchViaOrchestrator) {
+//       // Map menu keys to agent types for the orchestrator
+//       const agentTypeMap = {
+//         "whiteboard-agent": "whiteboard",
+//         "virtual-proctor-agent": "virtual_proctor",
+//         "caip-tv-agent": "caip_tv",
+//         "poc-agent": "poc",
+//         shorts: "shorts",
+//         tv: "tv",
+//         "hero-demos": "demos",
+//       };
+//       // Default to 'demos' if no specific mapping
+//       const agentType = agentTypeMap[selectedMenu] || "demos";
+//       searchViaOrchestrator(messageText, agentType);
+//     } else {
+//       // Fallback to old methods if orchestrator is not available
+//       if (selectedMenu === "shorts") {
+//         searchShortsOpenAI(messageText);
+//       } else if (selectedMenu === "tv") {
+//         searchVideosOpenAI?.(messageText);
+//       } else {
+//         searchDemosViaOpenAI(messageText);
+//       }
+//     }
+
+//     // Don't add answer here - it will be added in useEffect when loading completes
+//   };
+
+//   // Handle link clicks for architecture links, video links, and file manager links using event delegation
+//   useEffect(() => {
+//     const handleLinkClick = (e) => {
+//       // Handle architecture links
+//       const architectureLink = e.target.closest("a[data-architecture-link]");
+//       if (architectureLink) {
+//         e.preventDefault();
+//         e.stopPropagation();
+//         const href = architectureLink.getAttribute("href");
+//         // Handle both /landing/ and /whiteboard-resources/ routes
+//         if (
+//           href &&
+//           (href.startsWith("/landing/") ||
+//             href.startsWith("/whiteboard-resources/"))
+//         ) {
+//           // Clear selectedMenuItem to ensure proper route rendering
+//           dispatch(setSelectedMenuItem(null));
+//           // Use React Router navigation instead of full page refresh
+//           history.push(href);
+//         }
+//         return;
+//       }
+
+//       // Handle video links
+//       const videoLink = e.target.closest("a[data-video-link]");
+//       if (videoLink) {
+//         e.preventDefault();
+//         e.stopPropagation();
+//         const href = videoLink.getAttribute("href");
+//         // Navigate to video player page
+//         if (href && href.startsWith("/video-player")) {
+//           history.push(href);
+//         }
+//         return;
+//       }
+
+//       // Handle file manager links
+//       const fileManagerLink = e.target.closest("a[data-file-manager-link]");
+//       if (fileManagerLink) {
+//         e.preventDefault();
+//         e.stopPropagation();
+//         const href = fileManagerLink.getAttribute("href");
+//         // Navigate to file manager page
+//         if (href && href.startsWith("/file-manager")) {
+//           history.push(href);
+//         }
+//         return;
+//       }
+//     };
+
+//     // Use event delegation on the chat container
+//     const chatContainer = document.querySelector(`.${styles.chatBot}`);
+//     if (chatContainer) {
+//       chatContainer.addEventListener("click", handleLinkClick);
+//       return () => {
+//         chatContainer.removeEventListener("click", handleLinkClick);
+//       };
+//     }
+//   }, [messages, history, dispatch]);
+
+//   // No longer using agentConnectionStates - GIFs will always be visible for agent connection messages
+
+//   // Video Player Component - plays once and stops at end
+//   const LoopingVideoPlayer = ({ src, onClick, className }) => {
+//     const videoRef = useRef(null);
+
+//     useEffect(() => {
+//       const video = videoRef.current;
+//       if (video) {
+//         // Ensure video does NOT loop
+//         video.loop = false;
+
+//         // Ensure video plays when loaded
+//         const handleLoadedData = () => {
+//           if (video) {
+//             video.play().catch(() => {
+//               // Ignore autoplay errors
+//             });
+//           }
+//         };
+
+//         video.addEventListener("loadeddata", handleLoadedData);
+
+//         return () => {
+//           video.removeEventListener("loadeddata", handleLoadedData);
+//         };
+//       }
+//     }, [src]);
+
+//     return (
+//       <video
+//         ref={videoRef}
+//         src={src}
+//         autoPlay
+//         muted
+//         playsInline
+//         onClick={onClick}
+//         className={className}
+//       />
+//     );
+//   };
+
+
+//   const MessageTemplate = (props) => {
+//     const nameMappings = {
+//       megaMapChatbot_prod_agent: "Connecting to Demo Agent…",
+//       whiteboard_api_agent: "Connecting to Whiteboard Agent…",
+//       poc_accelerator_agent: "Connecting to PoC Agent…",
+//       dataandairesources_agent: "Connecting to CAIP TV Agent… ",
+//       labcopilot_agent: "Connecting to hands-on lab Agent…"
+//     };
+
+//     // Check if this is a typing indicator message
+//     if (props.item.typingIndicator) {
+//       return (
+//         <div
+//           className={`k-chat-bubble ${styles.typingIndicator}`}
+//           key={props.item?.id}
+//         >
+//           <div className={styles.typingDots}>
+//             <span></span>
+//             <span></span>
+//             <span></span>
+//           </div>
+//         </div>
+//       );
+//     }
+
+//     // Check if this is an agent connection message
+//     const messageText = props.item.text || "";
+
+//     const lowerMessage = messageText.toLowerCase();
+//     const isAgentConnection =
+//       lowerMessage.includes("megamapchatbot_prod_agent") ||
+//       lowerMessage.includes("poc_accelerator_agent") ||
+//       lowerMessage.includes("whiteboard_api_agent") ||
+//       lowerMessage.includes("dataandairesources_agent") ||
+//        lowerMessage.includes("labcopilot_agent") ||
+//       (lowerMessage.includes("connecting to") &&
+//         (lowerMessage.includes("agent") ||
+//           lowerMessage.includes("whiteboard") ||
+//           lowerMessage.includes("demo") ||
+//           lowerMessage.includes("poc") ||
+//           lowerMessage.includes("lab") ||
+//           lowerMessage.includes("hands-on lab") ||
+//           lowerMessage.includes("hands on lab")));
+
+//     let displayText = messageText;
+//     Object.keys(nameMappings).forEach((key) => {
+//       const regex = new RegExp(key, "gi");
+//       displayText = displayText.replace(regex, nameMappings[key]);
+//     });
+
+//     // Always show video for agent connection messages (no auto-hide)
+//     if (isAgentConnection) {
+//       // Get the appropriate video URL based on the agent type
+//       const videoUrl = getAgentVideoUrl(messageText);
+
+//       return (
+//         <div className="k-chat-bubble" key={props.item?.id}>
+//           <div dangerouslySetInnerHTML={{ __html: displayText }} />
+//           <div className={styles.agentConnectionGif}>
+//             <div className={styles.gifContainer}>
+//               <LoopingVideoPlayer
+//                 src={videoUrl}
+//                 onClick={() => {
+//                   setSelectedGifUrl(videoUrl);
+//                   setIsGifModalOpen(true);
+//                 }}
+//                 className={styles.gifImage}
+//               />
+//               <div
+//                 className={styles.zoomIcon}
+//                 onClick={() => {
+//                   setSelectedGifUrl(videoUrl);
+//                   setIsGifModalOpen(true);
+//                 }}
+//               >
+//                 <svg
+//                   width="20"
+//                   height="20"
+//                   viewBox="0 0 24 24"
+//                   fill="none"
+//                   xmlns="http://www.w3.org/2000/svg"
+//                 >
+//                   <path
+//                     d="M8 3H5C3.89543 3 3 3.89543 3 5V8M21 8V5C21 3.89543 20.1046 3 19 3H16M16 21H19C20.1046 21 21 20.1046 21 19V16M3 16V19C3 20.1046 3.89543 21 5 21H8"
+//                     stroke="currentColor"
+//                     strokeWidth="2"
+//                     strokeLinecap="round"
+//                     strokeLinejoin="round"
+//                   />
+//                 </svg>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       );
+//     }
+
+//     return (
+//       props.item.text && (
+//         <div className="k-chat-bubble" key={props.item?.id}>
+//           <div
+//             dangerouslySetInnerHTML={{
+//               __html: props.item.text,
+//             }}
+//           />
+//         </div>
+//       )
+//     );
+//   };
+
+//   // Show typing indicator when loading
+//   const isLoading =
+//     selectedMenu === "shorts" ? filteredShortsLoading : filteredDemosLoading;
+//   const hasTypingIndicator = messages.some((msg) => msg.typingIndicator);
+
+//   useEffect(() => {
+//     if (isLoading && !hasTypingIndicator) {
+//       // Add typing indicator when loading starts
+//       setMessages((old) => [
+//         ...old,
+//         {
+//           author: AUTHORS[0],
+//           typingIndicator: true,
+//           id: "typing-indicator",
+//           timestamp: new Date(),
+//         },
+//       ]);
+//     } else if (!isLoading && hasTypingIndicator) {
+//       // Remove typing indicator when loading completes
+//       setMessages((old) => old.filter((msg) => !msg.typingIndicator));
+//     }
+//     // eslint-disable-next-line react-hooks/exhaustive-deps
+//   }, [isLoading, hasTypingIndicator]);
+
+//   useEffect(() => {
+//     // Skip if we have answerMessages (they will be processed separately)
+//     if (answerMessages && answerMessages.length > 0) {
+//       return;
+//     }
+
+//     // Only add answer if it exists and loading is complete
+//     if (!answer) {
+//       processedAnswerRef.current = null;
+//       return;
+//     }
+
+//     // Prevent processing the same answer twice
+//     if (processedAnswerRef.current === answer) {
+//       return;
+//     }
+
+//     // Check if the last message is already the answer to prevent duplicates
+//     const lastMessage = messages[messages.length - 1];
+//     const isDuplicate =
+//       lastMessage?.text === answer && lastMessage?.author === AUTHORS[0];
+
+//     if (isDuplicate) {
+//       processedAnswerRef.current = answer;
+//       dispatch(setAnswer(""));
+//       return;
+//     }
+
+//     if (selectedMenu !== "shorts" && !filteredDemosLoading) {
+//       processedAnswerRef.current = answer;
+//       setMessages((old) => {
+//         // Remove typing indicator before adding answer
+//         const withoutTyping = old.filter((msg) => !msg.typingIndicator);
+//         // Double-check to prevent race conditions
+//         const lastMsg = withoutTyping[withoutTyping.length - 1];
+//         if (lastMsg?.text === answer && lastMsg?.author === AUTHORS[0]) {
+//           dispatch(setAnswer(""));
+//           return withoutTyping;
+//         }
+//         // Use suggested question from API if available; otherwise use defaults
+//         // Always prioritize new suggested question from API, don't preserve old ones
+//         let suggestedActions = [];
+//         if (suggestedQuestion) {
+//           // Use the new suggested question from API response
+//           suggestedActions = [{ type: "reply", value: suggestedQuestion }];
+//         }
+//         // else {
+//         //   // Only use defaults if API didn't provide a suggested question
+//         //   const defaultQuestions =
+//         //     selectedMenu === 'shorts'
+//         //       ? QUESTIONS_FOR_SHORTS.map((d) => ({ type: 'reply', value: d }))
+//         //       : selectedMenu === 'tv'
+//         //       ? QUESTIONS_FOR_VIDEOS.map((d) => ({ type: 'reply', value: d }))
+//         //       : QUESTIONS_FOR_DEMOS.map((d) => ({ type: 'reply', value: d }));
+//         //   suggestedActions = defaultQuestions.slice(0, 3); // Show first 3 defaults
+//         // }
+//         return [
+//           ...withoutTyping,
+//           {
+//             author: AUTHORS[0],
+//             text: answer,
+//             suggestedActions: suggestedActions,
+//             timestamp: new Date(),
+//           },
+//         ];
+//       });
+//       dispatch(setAnswer(""));
+//       // Keep suggested question visible to allow conversation to continue
+//       // Don't clear it here - it helps users continue the conversation
+//     } else if (selectedMenu === "shorts" && !filteredShortsLoading) {
+//       processedAnswerRef.current = answer;
+//       setMessages((old) => {
+//         // Remove typing indicator before adding answer
+//         const withoutTyping = old.filter((msg) => !msg.typingIndicator);
+//         // Double-check to prevent race conditions
+//         const lastMsg = withoutTyping[withoutTyping.length - 1];
+//         if (lastMsg?.text === answer && lastMsg?.author === AUTHORS[0]) {
+//           dispatch(setAnswer(""));
+//           return withoutTyping;
+//         }
+//         // Use suggested question from API if available; otherwise use defaults
+//         // Always prioritize new suggested question from API, don't preserve old ones
+//         let suggestedActions = [];
+//         if (suggestedQuestion) {
+//           // Use the new suggested question from API response
+//           suggestedActions = [{ type: "reply", value: suggestedQuestion }];
+//         }
+//         //  else {
+//         //   // Only use defaults if API didn't provide a suggested question
+//         //   const defaultQuestions =
+//         //     selectedMenu === 'shorts'
+//         //       ? QUESTIONS_FOR_SHORTS.map((d) => ({ type: 'reply', value: d }))
+//         //       : selectedMenu === 'tv'
+//         //       ? QUESTIONS_FOR_VIDEOS.map((d) => ({ type: 'reply', value: d }))
+//         //       : QUESTIONS_FOR_DEMOS.map((d) => ({ type: 'reply', value: d }));
+//         //   suggestedActions = defaultQuestions.slice(0, 3); // Show first 3 defaults
+//         // }
+//         return [
+//           ...withoutTyping,
+//           {
+//             author: AUTHORS[0],
+//             text: answer,
+//             suggestedActions: suggestedActions,
+//             timestamp: new Date(),
+//           },
+//         ];
+//       });
+//       dispatch(setAnswer(""));
+//       // Keep suggested question visible to allow conversation to continue
+//       // Don't clear it here - it helps users continue the conversation
+//     }
+//   }, [
+//     filteredDemosLoading,
+//     filteredShortsLoading,
+//     answer,
+//     answerMessages,
+//     suggestedQuestion,
+//     selectedMenu,
+//     messages,
+//     actions,
+//     dispatch,
+//   ]);
+
+//   // Process answerMessages sequentially with delays
+//   useEffect(() => {
+//     // Only process if loading is complete and we have messages
+//     // const isLoading =
+//     //   selectedMenu === "shorts" ? filteredShortsLoading : filteredDemosLoading;
+//     // if (isLoading || !answerMessages || answerMessages.length === 0) {
+//     //   return;
+//     // }
+
+//       if (!answerMessages || answerMessages.length === 0) {
+//     return;
+//   }
+
+//     // Prevent processing the same messages twice (normalize to avoid duplicate runs from slight key differences)
+//     // const normalizedMessages = answerMessages.map((m) =>
+//     //   (m ?? "").toString().trim(),
+//     // );
+//     // const messagesKey = normalizedMessages.join("|");
+//     // if (processedAnswerRef.current === messagesKey) {
+//     //   return;
+//     // }
+
+//     // // Check if we're already processing
+//     // if (isProcessingQueueRef.current) {
+//     //   return;
+//     // }
+
+//     // // Mark as processed
+//     // processedAnswerRef.current = messagesKey;
+
+//     // In ChatBot.jsx useEffect for answerMessages processing:
+// const normalizedMessages = answerMessages.map((m) => (m ?? "").toString().trim());
+// // Include suggestedQuestion in the cache key
+// const messagesKey = `${normalizedMessages.join("|")}|${suggestedQuestion || ''}`;
+
+// if (processedAnswerRef.current === messagesKey) {
+//   return;
+// }
+// processedAnswerRef.current = messagesKey;
+
+
+//     isProcessingQueueRef.current = true;
+
+//     // Remove typing indicator
+//     setMessages((old) => old.filter((msg) => !msg.typingIndicator));
+
+//     // Process messages sequentially with delays
+//     answerMessages.forEach((messageText, index) => {
+//       // Check if this is a "Connecting to..." message that will trigger route change
+//       let isConnectingMessage = false;
+//       if (messageText && typeof messageText === "string") {
+//         const lowerMessage = messageText.toLowerCase();
+//         isConnectingMessage =
+//           lowerMessage.includes("connecting to") &&
+//           (lowerMessage.includes("whiteboard agent") ||
+//             lowerMessage.includes("whiteboard api agent") ||
+//             lowerMessage.includes("demo agent") ||
+//             lowerMessage.includes("poc agent") ||
+//             lowerMessage.includes("caip tv agent") ||
+//             lowerMessage.includes("caip-tv-agent") ||
+//             lowerMessage.includes("hands-on lab agent") ||
+//             lowerMessage.includes("hands on lab agent") ||
+//             lowerMessage.includes("lab agent"));
+//       }
+
+//       // Calculate delay: 4 seconds between messages
+//       // For connecting message, add extra 6 seconds for navigation before showing next message
+//       let baseDelay = index * 1000; // 4 second delay between messages
+
+//       // If previous message was a connecting message, add extra 6 seconds for navigation
+//       if (index > 0) {
+//         const prevMessage = answerMessages[index - 1];
+//         if (prevMessage && typeof prevMessage === "string") {
+//           const lowerPrevMessage = prevMessage.toLowerCase();
+//           const prevIsConnecting =
+//             lowerPrevMessage.includes("connecting to") &&
+//             (lowerPrevMessage.includes("whiteboard agent") ||
+//               lowerPrevMessage.includes("whiteboard api agent") ||
+//               lowerPrevMessage.includes("demo agent") ||
+//               lowerPrevMessage.includes("poc agent") ||
+//               lowerPrevMessage.includes("caip tv agent") ||
+//               lowerPrevMessage.includes("caip-tv-agent") ||
+//               lowerPrevMessage.includes("hands-on lab agent") ||
+//               lowerPrevMessage.includes("hands on lab agent") ||
+//               lowerPrevMessage.includes("lab agent"));
+//           if (prevIsConnecting) {
+//             baseDelay += 1000; // Add 6 seconds for navigation delay
+//           }
+//         }
+//       }
+
+//       setTimeout(() => {
+//         // Show the message first
+//         setMessages((old) => {
+//           // Remove typing indicator if it exists
+//           const withoutTyping = old.filter((msg) => !msg.typingIndicator);
+//           const messageTextTrimmed = (messageText ?? "").toString().trim();
+
+//           // Prevent duplicate: skip if this exact bot message already exists in the last few messages (handles double effect run / double render)
+//           const recentBot = withoutTyping
+//             .slice(-8)
+//             .filter((m) => m?.author === AUTHORS[0]);
+//           const alreadyShown = recentBot.some(
+//             (m) => (m?.text ?? "").toString().trim() === messageTextTrimmed,
+//           );
+//           if (alreadyShown) {
+//             return withoutTyping;
+//           }
+
+//           // Also skip if this message is already the last message
+//           const lastMsg = withoutTyping[withoutTyping.length - 1];
+//           if (lastMsg?.text === messageText && lastMsg?.author === AUTHORS[0]) {
+//             return withoutTyping;
+//           }
+
+//           // On the last message, show seller_response as suggested action if available (including closing message – user clicks to see agent_response, then stop)
+//           // When seller_response + agent_response but NO suggested_question (and not closing): auto-show agent_response after delay with no suggested actions
+//           let suggestedActions = [];
+//           const isLastMessage = index === answerMessages.length - 1;
+//           const isClosing =
+//             isLastMessage && isClosingSellerResponse(sellerResponse);
+//           const shouldEndWithAgentResponse =
+//             isLastMessage &&
+//             sellerResponse &&
+//             agentResponse?.message &&
+//             !suggestedQuestion &&
+//             !isClosing;
+
+//           if (isLastMessage && !shouldEndWithAgentResponse) {
+//             if (sellerResponse?.label) {
+//               // Show seller_response.label as suggested action (user clicks to see agent_response; for closing message, then we stop with no more questions)
+//               suggestedActions = [
+//                 { type: "reply", value: sellerResponse.label },
+//               ];
+//             } else if (suggestedQuestion) {
+//               // Show real suggested_question if no seller_response
+//               suggestedActions = [{ type: "reply", value: suggestedQuestion }];
+//             }
+//             //  else {
+//             //   // Fallback: Use default questions based on menu to allow conversation to continue
+//             //   const defaultQuestions =
+//             //     selectedMenu === 'shorts'
+//             //       ? QUESTIONS_FOR_SHORTS.map((d) => ({ type: 'reply', value: d }))
+//             //       : selectedMenu === 'tv'
+//             //       ? QUESTIONS_FOR_VIDEOS.map((d) => ({ type: 'reply', value: d }))
+//             //       : QUESTIONS_FOR_DEMOS.map((d) => ({ type: 'reply', value: d }));
+//             //   suggestedActions = defaultQuestions.slice(0, 3); // Show first 3 defaults
+//             // }
+//           }
+
+//           // Use the suggested actions determined above (from API response)
+//           // When ending with agent_response: no suggested actions
+//           let finalSuggestedActions = suggestedActions;
+//           // if (finalSuggestedActions.length === 0 && isLastMessage && !shouldEndWithAgentResponse) {
+//           //   const defaultQuestions =
+//           //     selectedMenu === 'shorts'
+//           //       ? QUESTIONS_FOR_SHORTS.map((d) => ({ type: 'reply', value: d }))
+//           //       : selectedMenu === 'tv'
+//           //       ? QUESTIONS_FOR_VIDEOS.map((d) => ({ type: 'reply', value: d }))
+//           //       : QUESTIONS_FOR_DEMOS.map((d) => ({ type: 'reply', value: d }));
+//           //   finalSuggestedActions = defaultQuestions.slice(0, 3); // Show first 3 defaults
+//           // }
+
+//           return [
+//             ...withoutTyping,
+//             {
+//               author: AUTHORS[0],
+//               text: messageText,
+//               suggestedActions: finalSuggestedActions,
+//               timestamp: new Date(),
+//             },
+//           ];
+//         });
+
+//         // When seller_response + agent_response but NO suggested_question (non-closing): auto-append agent_response after delay, then clear state
+//         // Closing seller message: shown as button only; when user clicks it, addNewMessage shows agent_response and stops (no suggested questions)
+//         const shouldAppendAgentResponse =
+//           index === answerMessages.length - 1 &&
+//           sellerResponse &&
+//           agentResponse?.message &&
+//           !suggestedQuestion &&
+//           !isClosingSellerResponse(sellerResponse);
+//         if (shouldAppendAgentResponse) {
+//           setTimeout(() => {
+//             setMessages((old) => [
+//               ...old,
+//               {
+//                 author: AUTHORS[0],
+//                 text: agentResponse.message,
+//                 suggestedActions: [],
+//                 timestamp: new Date(),
+//               },
+//             ]);
+//             dispatch(setSellerResponse(null));
+//             dispatch(setAgentResponse(null));
+//           }, 1500);
+//         }
+
+//         // Check if message contains links (video, architecture, or file manager) and auto-open after delay
+//         if (messageText && typeof messageText === "string") {
+//           // Create a temporary DOM element to parse HTML and find links
+//           const tempDiv = document.createElement("div");
+//           tempDiv.innerHTML = messageText;
+
+//           // Check for video links
+//           const videoLink = tempDiv.querySelector("a[data-video-link]");
+//           if (videoLink) {
+//             const href = videoLink.getAttribute("href");
+//             if (href && href.startsWith("/video-player")) {
+//               // Auto-navigate to video player after 3 seconds
+//               setTimeout(() => {
+//                 history.push(href);
+//               }, 1000); // 3 second delay before auto-opening video
+//             }
+//           }
+
+//           // Check for architecture links
+//           const architectureLink = tempDiv.querySelector(
+//             "a[data-architecture-link]",
+//           );
+//           if (architectureLink) {
+//             const href = architectureLink.getAttribute("href");
+//             if (
+//               href &&
+//               (href.startsWith("/landing/") ||
+//                 href.startsWith("/whiteboard-resources/"))
+//             ) {
+//               // Auto-navigate to architecture page after 6 seconds
+//               setTimeout(() => {
+//                 // Clear selectedMenuItem to ensure proper route rendering
+//                 dispatch(setSelectedMenuItem(null));
+//                 // Use replace to ensure clean navigation
+//                 history.replace(href);
+//               }, 1000); // 6 second delay before auto-opening architecture link
+//             }
+//           }
+
+//           // Check for file manager links
+//           const fileManagerLink = tempDiv.querySelector(
+//             "a[data-file-manager-link]",
+//           );
+//           if (fileManagerLink) {
+//             const href = fileManagerLink.getAttribute("href");
+//             if (href && href.startsWith("/file-manager")) {
+//               // Auto-navigate to file manager after 1 second
+//               setTimeout(() => {
+//                 history.push(href);
+//               }, 1000); // 1 second delay before auto-opening file manager
+//             }
+//           }
+//         }
+
+//         // If this is a connecting message, wait 6 seconds before navigating
+//         if (
+//           isConnectingMessage &&
+//           messageText &&
+//           typeof messageText === "string"
+//         ) {
+//           const lowerMessage = messageText.toLowerCase();
+//           setTimeout(() => {
+//             if (
+//               lowerMessage.includes("whiteboard agent") ||
+//               lowerMessage.includes("whiteboard api agent")
+//             ) {
+//               const targetUrl = "/map?menu=technical-whiteboards";
+//               // Check if we're already on this URL to avoid unnecessary navigation
+//               const currentUrl = `${location.pathname}${location.search}`;
+//               if (currentUrl !== targetUrl) {
+//                 // Update Redux state first, then navigate
+//                 dispatch(
+//                   setSelectedMenuItem({
+//                     key: "technical-whiteboards",
+//                     keyPath: ["technical-whiteboards"],
+//                   }),
+//                 );
+//                 // Use replace to avoid adding to history stack, works even on same route
+//                 history.replace(targetUrl);
+//               }
+//             } else if (lowerMessage.includes("demo agent")) {
+//               const targetUrl = "/map?menu=azure-hero-demos";
+//               // Check if we're already on this URL to avoid unnecessary navigation
+//               const currentUrl = `${location.pathname}${location.search}`;
+//               if (currentUrl !== targetUrl) {
+//                 // Update Redux state first, then navigate
+//                 dispatch(
+//                   setSelectedMenuItem({
+//                     key: "azure-hero-demos",
+//                     keyPath: ["azure-hero-demos"],
+//                   }),
+//                 );
+//                 // Use replace to avoid adding to history stack, works even on same route
+//                 history.replace(targetUrl);
+//               }
+//             } else if (lowerMessage.includes("poc agent")) {
+//               const targetUrl = "/map?menu=dream-poc-accelerators";
+//               // Check if we're already on this URL to avoid unnecessary navigation
+//               const currentUrl = `${location.pathname}${location.search}`;
+//               if (currentUrl !== targetUrl) {
+//                 // Update Redux state first, then navigate
+//                 dispatch(
+//                   setSelectedMenuItem({
+//                     key: "dream-poc-accelerators",
+//                     keyPath: ["dream-poc-accelerators"],
+//                   }),
+//                 );
+//                 // Use replace to avoid adding to history stack, works even on same route
+//                 history.replace(targetUrl);
+//               }
+//             } else if (
+//               lowerMessage.includes("caip tv agent") ||
+//               lowerMessage.includes("caip-tv-agent")
+//             ) {
+//               const targetUrl = "/map?menu=technical-events";
+//               // Check if we're already on this URL to avoid unnecessary navigation
+//               const currentUrl = `${location.pathname}${location.search}`;
+//               if (currentUrl !== targetUrl) {
+//                 // Update Redux state first, then navigate
+//                 dispatch(
+//                   setSelectedMenuItem({
+//                     key: "technical-events",
+//                     keyPath: ["technical-events"],
+//                   }),
+//                 );
+//                 // Use replace to avoid adding to history stack, works even on same route
+//                 history.replace(targetUrl);
+//               }
+//             } else if (
+//               lowerMessage.includes("hands-on lab agent") ||
+//               lowerMessage.includes("hands on lab agent") ||
+//               lowerMessage.includes("lab agent")
+//             ) {
+//               const targetUrl = "/map?menu=dream-hands-on-labs";
+//               // Check if we're already on this URL to avoid unnecessary navigation
+//               const currentUrl = `${location.pathname}${location.search}`;
+//               if (currentUrl !== targetUrl) {
+//                 // Update Redux state first, then navigate
+//                 dispatch(
+//                   setSelectedMenuItem({
+//                     key: "dream-hands-on-labs",
+//                     keyPath: ["dream-hands-on-labs"],
+//                   }),
+//                 );
+//                 // Use replace to avoid adding to history stack, works even on same route
+//                 history.replace(targetUrl);
+//               }
+//             }
+//           }, 1000);
+//         }
+
+//         // On the last message, clear the queue and reset flags
+//         if (index === answerMessages.length - 1) {
+//           setTimeout(() => {
+//             dispatch(setAnswerMessages([]));
+//             dispatch(setAnswer(""));
+//             isProcessingQueueRef.current = false;
+//             // Keep suggested question visible to allow conversation to continue
+//             // Only clear if there's a seller_response flow (it will be handled separately)
+//             // Don't clear suggested question here - let users continue the conversation
+//           }, 1000);
+//         }
+//       }, baseDelay); // 4 second delay between messages, plus 6 seconds after connecting message for navigation
+//     });
+//   }, [
+//     filteredDemosLoading,
+//     filteredShortsLoading,
+//     answerMessages,
+//     suggestedQuestion,
+//     sellerResponse,
+//     agentResponse,
+//     selectedMenu,
+//     messages,
+//     actions,
+//     dispatch,
+//     history,
+//     location,
+//   ]);
+
+//   // Auto-scroll to bottom whenever messages array changes (bot or user messages)
+//   useEffect(() => {
+//     if (messages.length > 0) {
+//       // Wait for DOM to update, then scroll to bottom
+//       const timeoutId = setTimeout(() => {
+//         const messageListContainer = document.querySelector(
+//           `.${styles.chatBot} .k-message-list-content`,
+//         );
+//         if (messageListContainer) {
+//           // Scroll to bottom - use both smooth and instant as fallback
+//           requestAnimationFrame(() => {
+//             messageListContainer.scrollTo({
+//               top: messageListContainer.scrollHeight,
+//               behavior: "smooth",
+//             });
+//             // Ensure we're at bottom with instant scroll as backup
+//             setTimeout(() => {
+//               messageListContainer.scrollTop =
+//                 messageListContainer.scrollHeight;
+//             }, 100);
+//           });
+//         }
+//       }, 100);
+//       return () => clearTimeout(timeoutId);
+//     }
+//   }, [messages]);
+
+//   // Reset chatbot function
+//   const handleReset = () => {
+//     // Clear all state
+//     dispatch(setAnswer(""));
+//     dispatch(setAnswerMessages([]));
+//     dispatch(setSuggestedQuestion(null));
+//     dispatch(setSellerResponse(null));
+//     dispatch(setAgentResponse(null));
+//     dispatch(setNextAgent(null));
+//     dispatch(setBicepTemplateUrl(null));
+//     dispatch(setResponseVideoAsset(null));
+//     setActiveTab("chat");
+
+//     // GIFs are now always visible, no cleanup needed
+
+//     // Reset messages to initial state with appropriate questions
+//     // const initialQuestions =
+//     //   selectedMenu === 'shorts'
+//     //     ? QUESTIONS_FOR_SHORTS.map((d) => ({
+//     //         type: 'reply',
+//     //         value: d,
+//     //       }))
+//     //     : selectedMenu === 'tv'
+//     //     ? QUESTIONS_FOR_VIDEOS.map((d) => ({
+//     //         type: 'reply',
+//     //         value: d,
+//     //       }))
+//     //     : QUESTIONS_FOR_DEMOS.map((d) => ({
+//     //         type: 'reply',
+//     //         value: d,
+//     //       }));
+
+//     setMessages([
+//       {
+//         author: AUTHORS[0],
+//         // suggestedActions: initialQuestions,
+//         text: "Hello, how can I help you?",
+//         timestamp: new Date(),
+//       },
+//     ]);
+//   };
+
+//   return (
+//     <>
+//       <div className={styles.chatBotContainer} ref={chatContainerRef}>
+//         {/* Chat Section */}
+//         <div className={styles.chatBot}>
+//           <div className={styles.chatHeader}>
+            // <div className={styles.headerTitle}>
+            //   <h5>
+            //     <strong>CAIP Tech Experiences Copilot Preview</strong>
+            //   </h5>
+            //   <span>Powered by Azure OpenAI Service</span>
+            // </div>
+//             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+//               <div
+//                 className={styles.resetIcon}
+//                 onClick={handleReset}
+//                 title="Reset Chat"
+//               >
+//                 <svg
+//                   width="20"
+//                   height="20"
+//                   viewBox="0 0 24 24"
+//                   fill="none"
+//                   xmlns="http://www.w3.org/2000/svg"
+//                 >
+//                   <path
+//                     d="M1 4V10H7"
+//                     stroke="currentColor"
+//                     strokeWidth="2"
+//                     strokeLinecap="round"
+//                     strokeLinejoin="round"
+//                   />
+//                   <path
+//                     d="M23 20V14H17"
+//                     stroke="currentColor"
+//                     strokeWidth="2"
+//                     strokeLinecap="round"
+//                     strokeLinejoin="round"
+//                   />
+//                   <path
+//                     d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14L18.36 18.36A9 9 0 0 1 3.51 15"
+//                     stroke="currentColor"
+//                     strokeWidth="2"
+//                     strokeLinecap="round"
+//                     strokeLinejoin="round"
+//                   />
+//                 </svg>
+//               </div>
+//               <div
+//                 className={styles.closeIcon}
+//                 onClick={() => dispatch(setIsChatOpen(false))}
+//               >
+//                 <SVG src={closeIcon} />
+//               </div>
+//             </div>
+//           </div>
+//           <Chat
+//             user={AUTHORS[1]}
+//             messageTemplate={MessageTemplate}
+//             messages={messages}
+//             placeholder="Type a message..."
+//             onMessageSend={addNewMessage}
+//             messageBox={customMessage}
+//           />
+//         </div>
+
+//         {/* Right Side Tabs - Show when bicep template URL, demo resources, or video asset is detected */}
+//         {(bicepTemplateUrl || demoResourceData || responseVideoAsset) && (
+//           <div className={styles.rightPanel}>
+//             <div className={styles.tabHeader}>
+//               {responseVideoAsset && (
+//                 <button
+//                   className={`${styles.tabButton} ${activeTab === "video" ? styles.active : ""}`}
+//                   onClick={() => setActiveTab("video")}
+//                 >
+//                   Video
+//                 </button>
+//               )}
+//               {bicepTemplateUrl && (
+//                 <button
+//                   className={`${styles.tabButton} ${activeTab === "bicep" ? styles.active : ""}`}
+//                   onClick={() => setActiveTab("bicep")}
+//                 >
+//                   Bicep Templates
+//                 </button>
+//               )}
+//               {demoResourceData && (
+//                 <button
+//                   className={`${styles.tabButton} ${activeTab === "resources" ? styles.active : ""}`}
+//                   onClick={() => setActiveTab("resources")}
+//                 >
+//                   Resources
+//                 </button>
+//               )}
+//             </div>
+//             <div className={styles.tabContent}>
+//               {activeTab === "video" && responseVideoAsset?.url && (
+//                 <div className={styles.videoTabContent}>
+//                   <div className={styles.tabHeaderInfo}>
+//                     <p>{responseVideoAsset.label}</p>
+//                   </div>
+//                   <div className={styles.videoPlayerWrapper}>
+//                     <Video
+//                       id={`response-video-${responseVideoAsset.url?.replace(/[^a-zA-Z0-9]/g, "-").substring(0, 40)}`}
+//                       src={responseVideoAsset.url}
+//                       autoPlay={true}
+//                       height="100%"
+//                     />
+//                   </div>
+//                 </div>
+//               )}
+//               {activeTab === "bicep" && bicepTemplateUrl && (
+//                 <div className={styles.bicepTabContent}>
+//                   <div className={styles.tabHeaderInfo}>
+//                     <p>
+//                       Bicep templates are available. You can browse and download
+//                       them below.
+//                     </p>
+//                     <a
+//                       href={bicepTemplateUrl}
+//                       target="_blank"
+//                       rel="noopener noreferrer"
+//                       className={styles.downloadLink}
+//                     >
+//                       📦 Download ZIP from SharePoint
+//                     </a>
+//                   </div>
+//                   <div className={styles.bicepTabSplit}>
+//                     <div className={styles.fileManagerSection}>
+//                       <FileManager
+//                         bicepTemplateUrl={bicepTemplateUrl}
+//                         embedded={true}
+//                       />
+//                     </div>
+//                     <div className={styles.chatSection}>
+//                       <div className={styles.chatHeader}>
+//                         <div className={styles.headerTitle}>
+//                           <h5>
+//                             <strong>
+//                               CAIP Tech Experiences Copilot Preview
+//                             </strong>
+//                           </h5>
+//                           <span>Powered by Azure OpenAI Service</span>
+//                         </div>
+//                         <div
+//                           style={{
+//                             display: "flex",
+//                             alignItems: "center",
+//                             gap: "12px",
+//                           }}
+//                         >
+//                           <div
+//                             className={styles.resetIcon}
+//                             onClick={handleReset}
+//                             title="Reset Chat"
+//                           >
+//                             <svg
+//                               width="20"
+//                               height="20"
+//                               viewBox="0 0 24 24"
+//                               fill="none"
+//                               xmlns="http://www.w3.org/2000/svg"
+//                             >
+//                               <path
+//                                 d="M1 4V10H7"
+//                                 stroke="currentColor"
+//                                 strokeWidth="2"
+//                                 strokeLinecap="round"
+//                                 strokeLinejoin="round"
+//                               />
+//                               <path
+//                                 d="M23 20V14H17"
+//                                 stroke="currentColor"
+//                                 strokeWidth="2"
+//                                 strokeLinecap="round"
+//                                 strokeLinejoin="round"
+//                               />
+//                               <path
+//                                 d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14L18.36 18.36A9 9 0 0 1 3.51 15"
+//                                 stroke="currentColor"
+//                                 strokeWidth="2"
+//                                 strokeLinecap="round"
+//                                 strokeLinejoin="round"
+//                               />
+//                             </svg>
+//                           </div>
+//                         </div>
+//                       </div>
+//                       <div className={styles.chatInTab}>
+//                         <Chat
+//                           user={AUTHORS[1]}
+//                           messageTemplate={MessageTemplate}
+//                           messages={messages}
+//                           placeholder="Type a message..."
+//                           onMessageSend={addNewMessage}
+//                           messageBox={customMessage}
+//                         />
+//                       </div>
+//                     </div>
+//                   </div>
+//                 </div>
+//               )}
+//               {activeTab === "resources" && demoResourceData && (
+//                 <div className={styles.resourcesTabContent}>
+//                   <div className={styles.resourceList}>
+//                     {demoResourceData.demoDownloadLink && (
+//                       <a
+//                         href={demoResourceData.demoDownloadLink}
+//                         target="_blank"
+//                         rel="noopener noreferrer"
+//                         className={styles.resourceLink}
+//                       >
+//                         📦 Demo Download
+//                       </a>
+//                     )}
+//                     {demoResourceData.clickByClickDemo && (
+//                       <a
+//                         href={demoResourceData.clickByClickDemo}
+//                         target="_blank"
+//                         rel="noopener noreferrer"
+//                         className={styles.resourceLink}
+//                       >
+//                         🖱️ Click by Click Demo
+//                       </a>
+//                     )}
+//                     {demoResourceData.demoScript && (
+//                       <a
+//                         href={demoResourceData.demoScript}
+//                         target="_blank"
+//                         rel="noopener noreferrer"
+//                         className={styles.resourceLink}
+//                       >
+//                         📄 Demo Script
+//                       </a>
+//                     )}
+//                     {demoResourceData.demoVideo && (
+//                       <a
+//                         href={demoResourceData.demoVideo}
+//                         target="_blank"
+//                         rel="noopener noreferrer"
+//                         className={styles.resourceLink}
+//                       >
+//                         🎥 Demo Video
+//                       </a>
+//                     )}
+//                   </div>
+//                 </div>
+//               )}
+//             </div>
+//           </div>
+//         )}
+//       </div>
+
+//       {/* Video Modal Popup */}
+//       {isGifModalOpen && (
+//         <div
+//           className={styles.gifModalOverlay}
+//           onClick={() => setIsGifModalOpen(false)}
+//         >
+//           <div
+//             className={styles.gifModalContent}
+//             onClick={(e) => e.stopPropagation()}
+//           >
+//             <div className={styles.gifModalBody}>
+//               <div className={styles.gifImageWrapper}>
+//                 <LoopingVideoPlayer
+//                   src={selectedGifUrl || allAnimatingVideo}
+//                   onClick={null}
+//                   className={styles.gifImageWrapper}
+//                 />
+//                 <button
+//                   className={styles.gifModalClose}
+//                   onClick={() => setIsGifModalOpen(false)}
+//                   aria-label="Close"
+//                 >
+//                   <SVG src={closeIcon} />
+//                 </button>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       )}
+//     </>
+//   );
+// };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+````````````````````````````````````````````
+
+demo context page 
+
+
+  // // Helper function to convert dreamarchitectures URLs to local routes
+  // const convertDreamArchitecturesUrlToLocalRoute = (url) => {
+  //   if (!url || typeof url !== "string") return null;
+
+  //   try {
+  //     // Check if it's a dreamarchitectures URL
+  //     if (url.includes("dreamarchitectures")) {
+  //       // Extract the path from the URL
+  //       const urlObj = new URL(url);
+  //       let path = urlObj.pathname;
+
+  //       // Remove leading/trailing slashes and split
+  //       path = path.replace(/^\/|\/$/g, "");
+  //       const pathParts = path.split("/");
+
+  //       // Look for 'landing' in the path
+  //       const landingIndex = pathParts.indexOf("landing");
+  //       if (landingIndex !== -1 && pathParts.length > landingIndex + 2) {
+  //         // Extract demoId and levelId
+  //         const demoId = pathParts[landingIndex + 1]; // e.g., "demo2", "demo3"
+  //         const levelId = pathParts[landingIndex + 2]; // e.g., "wds-architecture-template"
+  //         const actionId = pathParts[landingIndex + 3]; // e.g., "detailed-arch" (optional)
+
+  //         // Build local route - include actionId if present, otherwise just demoId and levelId
+  //         if (actionId) {
+  //           return `/landing/${demoId}/${levelId}/${actionId}`;
+  //         } else {
+  //           return `/landing/${demoId}/${levelId}`;
+  //         }
+  //       }
+
+  //       // Handle whiteboard-resources paths
+  //       const whiteboardIndex = pathParts.indexOf("whiteboard-resources");
+  //       if (whiteboardIndex !== -1 && pathParts.length > whiteboardIndex) {
+  //         // Extract the resource name (everything after whiteboard-resources)
+  //         const resourcePath = pathParts.slice(whiteboardIndex + 1).join("/");
+  //         return `/whiteboard-resources/${resourcePath}`;
+  //       }
+  //     }
+
+  //     // If not dreamarchitectures URL, return null
+  //     return null;
+  //   } catch (error) {
+  //     console.error("Error converting URL to local route:", error);
+  //     return null;
+  //   }
+  // };
+
+  // // Helper function to check if URL is a video streaming URL
+  // const isVideoUrl = (url) => {
+  //   if (!url) return false;
+  //   const videoPatterns = [
+  //     /\.ism\/manifest/i,
+  //     /\.m3u8/i,
+  //     /\.mp4/i,
+  //     /streaming\.mediakind/i,
+  //     /mediaservices/i,
+  //     /video/i,
+  //   ];
+  //   return videoPatterns.some((pattern) => pattern.test(url));
+  // };
+
+  // // Helper function to format demo_link as HTML
+  // const formatDemoLink = (link) => {
+  //   if (!link) return "";
+  //   const isVideo = isVideoUrl(link);
+  //   const linkStyle =
+  //     "color: #007baa; text-decoration: underline; cursor: pointer;";
+
+  //   if (isVideo) {
+  //     // Create link that navigates to video player page
+  //     const videoPlayerUrl = `/video-player?url=${encodeURIComponent(link)}&label=${encodeURIComponent("Watch Video")}`;
+  //     return `<br/><br/><a data-video-link="true" style="${linkStyle}" href="${videoPlayerUrl}">🎥 Watch Video</a>`;
+  //   } else {
+  //     // Check if it's a SharePoint URL with bicep templates or .zip files (for file manager redirect)
+  //     const isBicepTemplateLink =
+  //       /sharepoint.*bicep|bicep.*sharepoint|\.zip/i.test(link);
+
+  //     if (isBicepTemplateLink) {
+  //       // Create link that navigates to file manager page
+  //       return `<br/><br/><a data-file-manager-link="true" style="${linkStyle}" href="/file-manager">📦 View Bicep Templates</a>`;
+  //     }
+
+  //     // Check if it's a dreamarchitectures URL that can be converted to local route
+  //     const localRoute = convertDreamArchitecturesUrlToLocalRoute(link);
+  //     if (localRoute) {
+  //       return `<a data-architecture-link="true" style="${linkStyle}" href="${localRoute}">View Architecture</a>`;
+  //   // return `<a style="display:none" data-architecture-link="true" href="${localRoute}"></a>`;
+  //     } else {
+  //       return `<br/><br/><a style="${linkStyle}" href="${link}" target="_blank">View Link</a>`;
+  //     }
+  //   }
+  // };
+
+  // // Helper function to format links array as HTML
+  // const formatLinks = (links) => {
+  //   if (!links || !Array.isArray(links) || links.length === 0) return "";
+  //   const linkStyle =
+  //     "color: #007baa; text-decoration: underline; cursor: pointer;";
+
+  //   const linksHtml = links
+  //     .map((link) => {
+  //       const linkText = link.label || link.url;
+  //       const linkUrl = link.url;
+
+  //       // Try to convert to local route (same logic as demo_link)
+  //       const localRoute = convertDreamArchitecturesUrlToLocalRoute(linkUrl);
+  //       if (localRoute) {
+  //         // Create clickable link with data attribute for React Router navigation
+  //         return `<a data-architecture-link="true" style="${linkStyle}" href="${localRoute}">${linkText}</a>`;
+  //       } else {
+  //         // If conversion failed, use original link as external
+  //         return `<a style="${linkStyle}" href="${linkUrl}" target="_blank">${linkText}</a>`;
+  //       }
+  //     })
+  //     .join("<br/>");
+
+  //   return `<br/><br/>${linksHtml}`;
+  // };
+
+  // // Helper function to format assets array as HTML
+  // const formatAssets = (assets) => {
+  //   if (!assets || (Array.isArray(assets) && assets.length === 0)) return "";
+
+  //   let assetsHtml = "";
+  //   const linkStyle =
+  //     "color: #007baa; text-decoration: underline; cursor: pointer;";
+
+  //   // Assets can be an array or a single object
+  //   const assetsArray = Array.isArray(assets) ? assets : [assets];
+
+  //   assetsArray.forEach((asset) => {
+  //     if (asset?.url) {
+  //       const linkText = asset.label || asset.url;
+
+  //       // Check if it's a video (type 'video', or 'link'/'website' with video URL e.g. m3u8, .ism/manifest)
+  //       const isVideo =
+  //         asset.type === "video" ||
+  //         (asset.type === "link" && isVideoUrl(asset.url)) ||
+  //         (asset.type === "website" && isVideoUrl(asset.url));
+
+  //       if (isVideo) {
+  //         // Create link that navigates to video player page
+  //         const videoPlayerUrl = `/video-player?url=${encodeURIComponent(asset.url)}&label=${encodeURIComponent(linkText)}`;
+  //         assetsHtml += `<br/><a data-video-link="true" style="${linkStyle}" href="${videoPlayerUrl}">🎥 ${linkText}</a>`;
+  //       } else if (asset.type === "website") {
+  //         assetsHtml += `<br/><a style="${linkStyle}" href="${asset.url}" target="_blank">🌐 ${linkText}</a>`;
+  //       } else {
+  //         assetsHtml += `<br/><a style="${linkStyle}" href="${asset.url}" target="_blank">${linkText}</a>`;
+  //       }
+  //     }
+  //   });
+
+  //   return assetsHtml;
+  // };
+
+
+
+
+
+
+
+
+//   const searchViaOrchestrator = (text, agentType) => {
+//     dispatch(setAnswer(""));
+//     dispatch(setFilteredDemosLoading(true));
+//     dispatch(setFilteredDemos([]));
+//     // dispatch(setRealTimeDataCard([]));
+//     dispatch(setAnswerDynamic([]));
+//     dispatch(setFilteredShorts([]));
+//     dispatch(setTechnologies([]));
+//     dispatch(setSelectedIndustries([]));
+//     dispatch(setDemoType([]));
+
+//     fetch(ORCHESTRATOR_Real, {
+//       method: "POST",
+//       headers: {
+//         "Content-Type": "application/json",
+//       },
+//       body: JSON.stringify({
+//         session_id: "session_abc",
+//         query: text,
+//       }),
+//     })
+//       .then((res) => res.json())
+//       .then((res) => {
+
+//         console.log("res =====", res);
+
+//         const { response } = res?.result
+//         if (res?.agent_used === "megaMapChatbot_prod_agent") {
+//         //  console.log("Entered Case 1");
+//         if(response?.pocs || response?.industryDemos || response?.productDemos){
+
+//         const getFiltered = (ids, source) => {
+//             const strIds = new Set(ids.map(String));
+//             return source.filter(i => strIds.has(String(i.id)) && !i.isHidden);
+//           };
+
+//           const combined = [
+//             ...getFiltered(response.productDemos, formattedProductDemos),
+//             ...getFiltered(response.industryDemos, formattedDemos),
+//             ...getFiltered(response.pocs, formattedPocs),
+//           ];
+
+//           const uniqueDemos = Array.from(
+//             new Map(combined.map(obj => [obj.title.trim().replace(/\r?\n/g, ""), obj])).values()
+//           );
+//           // console.log("uniqueDemos**************", uniqueDemos) 
+//           dispatch(setShowRealTimeDataCard(true));
+//           dispatch(setFilteredDemos(uniqueDemos));
+//           // dispatch(setSuggestedQuestion(res?.suggested_question));
+//         }
+//         }
+
+
+//         if (res?.agent_used === "dataandairesources_agent") {
+//           // console.log("Entered Case 2");
+
+//           // console.log("demoResourceData",demoResourceData )
+//           if(response?.events || response?.resources || response?.communityCalls || response?.securityPortals || response?.endToEndTrainings || response?.fabricDemos){
+
+//           const getFiltered = (ids, source) => {
+//               const strIds = new Set(ids.map(String));
+//               return source.filter(i => strIds.has(String(i.id)) && !i.isHidden);
+//           };
+
+//           const combined = [
+//               ...getFiltered(response.resources, demoResourceData),
+//               // ...getFiltered(response.industryDemos, formattedDemos),
+//               // ...getFiltered(response.pocs, formattedPocs),
+//           ];
+
+//             // console.log("combinedsdfdffsdfsfsfddddddddddddddd",combined)
+
+//             const uniqueDemos = Array.from(
+//               new Map(combined.map(obj => [obj.title.trim().replace(/\r?\n/g, ""), obj])).values()
+//             );
+//             // console.log("uniqueDemos**************", uniqueDemos) 
+//             dispatch(setShowRealTimeDataCard(true));
+//             dispatch(setFilteredDemos(uniqueDemos));
+//             // dispatch(setSuggestedQuestion(res?.suggested_question));
+//           }
+//         }
+
+//         if (res?.agent_used === "poc_accelerator_agent") {
+//             if(response?.accelerators_list){
+//               const answer3 = response?.accelerators_list
+              
+//               dispatch(setAcceleratorCard(true));
+//               dispatch(setAnswerDynamic(answer3));
+//             }
+//             // dispatch(setSuggestedQuestion(res?.suggested_question));
+//          }
+
+//         if (res?.agent_used === "whiteboard_api_agent") {
+//             if(res?.result?.response?.zip_file){
+//               dispatch(setShowRealTimeBicep(true));
+//               dispatch(setRealTimeBicepUrl(res?.result?.response?.zip_file));
+//               // dispatch(setSuggestedQuestion(res?.suggested_question));
+//             }
+//             //  dispatch(setSuggestedQuestion(res?.suggested_question));
+//          }
+
+//         if (res?.agent_used === "labcopilot_agent") {
+//             if(res?.result?.response?.assets){
+//               dispatch(setLabcopilot(true));
+//             }
+//             //  dispatch(setSuggestedQuestion(res?.suggested_question));
+//          }
+
+//         let answerText = "";
+//         // let suggestedQuestion = res?.suggested_question;
+//         const responseObj = res?.result?.response;
+
+//         // Store messages separately for sequential display: [answer, agent_connection, answer_2]
+//         const answerMessages = [];
+
+//         // Handle link fields (whiteboard_api format) - check early to include in messages
+//         // Supported shapes:
+//         // - result.response.demo_link
+//         // - result.response.link (singular) - will be added to answer_2
+//         // - result['demo link'] (legacy)
+
+//         let demoLink = null;
+//         let singleLink = null; // Separate handling for response.link field
+//         if (responseObj?.demo_link) {
+//           demoLink = responseObj.demo_link;
+//         } else if (res?.result?.["demo link"]) {
+//           // Legacy format
+//           demoLink = res.result["demo link"];
+//         } else if(res?.result?.response?.["demo link"]){
+//           demoLink = res.result?.response["demo link"];
+//         }
+//         // Handle response.link separately (this goes to answer_2)
+//         if (responseObj?.link) {
+//           singleLink = responseObj.link;
+//         }
+
+//         // First, get the main answer (this will be shown first)
+//         // Priority: result.response.answer > result.answer > other formats
+//         let mainAnswer = "";
+//         if (responseObj?.answer) {
+//           // New format: result.response.answer (Questions 1-4, 6)
+//           mainAnswer = responseObj.answer;
+//         } else if (res?.result?.answer) {
+//           // Format with result.answer directly (Question 5 format)
+//           mainAnswer = res.result.answer;
+//         } else if (res?.answer) {
+//           // Top-level answer (legacy format)
+//           mainAnswer = res.answer;
+//         } else if (responseObj?.text) {
+//           // Handle whiteboard_api, POC_Agent, labcopilot_api, dataandairesources format: result.response.text
+//           mainAnswer = responseObj.text;
+//         } else if (typeof res?.result?.response === "string") {
+//           // Handle legacy whiteboard_api format (result.response is a string)
+//           mainAnswer = res.result.response;
+//         } else if (res?.response) {
+//           mainAnswer = res.response;
+//         } else if(res?.result?.response?.response){
+//            mainAnswer = res?.result?.response?.response;
+//         }
+
+//         // Handle assets early (labcopilot_api, dataandairesources format)
+//         const assets = responseObj?.assets;
+//         const links = responseObj?.links;
+
+//         // Add main answer first without any links (links will be added to answer_2)
+//         if (mainAnswer) {
+//           answerMessages.push(mainAnswer);
+//         }
+
+//         // Then add agent_connection (this will be shown second)
+//         // const agentConnection =
+//         //   responseObj?.agent_connection || res?.result?.agent_connection;
+//         // if (agentConnection) {
+//         //   answerMessages.push(agentConnection);
+//         // }
+
+//        const agentConnection = res?.agent_used?.trim();
+//        if (agentConnection) {
+//   console.log("🔍 Pushing agent_connection:", JSON.stringify(agentConnection));
+//   answerMessages.push(agentConnection);
+// }
+
+//         // Finally add answer_2 with all links (this will be shown third)
+//         // Skip pushing answer_2 when identical to mainAnswer to avoid double-rendering the same text
+//         const answer2 = responseObj?.answer_2 || res?.result?.answer_2;
+//         const hasLinksOrAssets =
+//           singleLink ||
+//           demoLink ||
+//           (links && links.length > 0) ||
+//           (assets && (Array.isArray(assets) ? assets.length > 0 : !!assets));
+//         const answer2SameAsMain =
+//           mainAnswer &&
+//           answer2 &&
+//           String(answer2).trim() === String(mainAnswer).trim();
+//         if (answer2) {
+//           let answer2WithLinks = answer2;
+
+//           // Add single link if present (from response.link field)
+//           if (singleLink) {
+//             answer2WithLinks += formatDemoLink(singleLink);
+//           }
+
+//           // Add demo_link if present
+//           if (demoLink) {
+//             answer2WithLinks += formatDemoLink(demoLink);
+//           }
+
+//           // Add links array if present
+//           if (links) {
+//             answer2WithLinks += formatLinks(links);
+//           }
+
+//           // Add assets if present
+//           if (assets) {
+//             answer2WithLinks += formatAssets(assets);
+//           }
+
+//           // Only push if answer_2 is different from mainAnswer or we have links/assets to show (avoids duplicate message in UI)
+//           if (!answer2SameAsMain || hasLinksOrAssets) {
+//             answerMessages.push(answer2WithLinks);
+//           }
+//         } else {
+//           // If there's no answer_2 but there are links, create a message with just the links
+//           let linksOnly = "";
+//           if (singleLink) {
+//             linksOnly += formatDemoLink(singleLink);
+//           }
+//           if (demoLink) {
+//             linksOnly += formatDemoLink(demoLink);
+//           }
+//           if (links) {
+//             linksOnly += formatLinks(links);
+//           }
+//           if (assets) {
+//             linksOnly += formatAssets(assets);
+//           }
+//           if (assets && (Array.isArray(assets) ? assets.length > 0 : true)) {
+//             linksOnly += formatAssets(assets);
+//           }
+//           if (linksOnly) {
+//             answerMessages.push(linksOnly);
+//           }
+//         }
+
+//         // dispatch(setSuggestedQuestion(suggestedQuestion));
+//         // Store the messages array for sequential display
+//         dispatch(setAnswerMessages(answerMessages));
+
+//         // Don't set the combined answerText if we have answerMessages (to prevent showing all together)
+//         // Only set answerText if answerMessages is empty (for backward compatibility with other response formats)
+//         if (answerMessages.length === 0) {
+//           if (mainAnswer) {
+//             answerText = mainAnswer;
+//           }
+//           if (agentConnection) {
+//             answerText = answerText
+//               ? answerText + "<br/><br/>" + agentConnection
+//               : agentConnection;
+//           }
+//           if (answer2) {
+//             answerText = answerText
+//               ? answerText + "<br/><br/>" + answer2
+//               : answer2;
+//           }
+//         } else {
+//           // Clear answer to prevent the old useEffect from processing it
+//           answerText = "";
+//         }
+
+//         // Handle links array (whiteboard_api format) for non-sequential mode
+//         if (links) {
+//           answerText += formatLinks(links);
+//         }
+
+//         // Handle demo_link (whiteboard_api format)
+//         if (responseObj?.demo_link) {
+//           demoLink = responseObj.demo_link;
+//         } else if (res?.result?.["demo link"]) {
+//           // Legacy format
+//           demoLink = res.result["demo link"];
+//         }
+
+//         // Note: assets are now handled in the answerMessages section above
+//         // This section is only for backward compatibility when answerMessages is empty
+//         if (responseObj?.assets && answerMessages.length === 0) {
+//           let assetsHtml = "";
+
+//           // Assets can be an array or a single object
+//           const assetsArray = Array.isArray(responseObj.assets)
+//             ? responseObj.assets
+//             : [responseObj.assets];
+
+//           assetsArray.forEach((asset) => {
+//             if (asset?.url) {
+//               const linkText = asset.label || asset.url;
+//               const linkStyle =
+//                 "color: #007baa; text-decoration: underline; cursor: pointer;";
+
+//               // Check if it's a video (type 'video', or 'link'/'website' with video URL)
+//               const isVideo =
+//                 asset.type === "video" ||
+//                 (asset.type === "link" && isVideoUrl(asset.url)) ||
+//                 (asset.type === "website" && isVideoUrl(asset.url));
+
+//               if (isVideo) {
+//                 // Create link that navigates to video player page
+//                 const videoPlayerUrl = `/video-player?url=${encodeURIComponent(asset.url)}&label=${encodeURIComponent(linkText)}`;
+//                 assetsHtml += `<a data-video-link="true" style="${linkStyle}" href="${videoPlayerUrl}">🎥 ${linkText}</a><br/>`;
+//               } else if (asset.type === "website") {
+//                 assetsHtml += `<a style="${linkStyle}" href="${asset.url}" target="_blank">🌐 ${linkText}</a><br/>`;
+//               } else {
+//                 assetsHtml += `<a style="${linkStyle}" href="${asset.url}" target="_blank">${linkText}</a><br/>`;
+//               }
+//             }
+//           });
+
+//           if (assetsHtml) {
+//             if (answerText) {
+//               answerText += `<br/><br/>${assetsHtml}`;
+//             } else {
+//               answerText = assetsHtml;
+//             }
+//           }
+//         }
+
+//         // Extract seller_response and agent_response from result
+//         const sellerResponse = res?.result?.seller_response;
+//         const agentResponse = res?.result?.agent_response;
+
+//         if (sellerResponse) {
+//           dispatch(setSellerResponse(sellerResponse));
+//           // Closing message: end conversation, no predefined questions
+//           const closingLabel =
+//             "Thanks for the AI-augmented support throughout the entire sales journey. This has been incredibly helpful.";
+//           if (
+//             sellerResponse?.type === "user_input" &&
+//             sellerResponse?.label?.trim() === closingLabel.trim()
+//           ) {
+//             // dispatch(setSuggestedQuestion(null));
+//           }
+//         } else {
+//           dispatch(setSellerResponse(null));
+//         }
+
+//         if (agentResponse) {
+//           dispatch(setAgentResponse(agentResponse));
+//         } else {
+//           dispatch(setAgentResponse(null));
+//         }
+
+//         // Extract bicep template URL from API response
+//         // Look for SharePoint URLs containing "bicep" or "bicep_templates" or ".zip" files with bicep in path
+//         const responseText =
+//           typeof responseObj === "string"
+//             ? responseObj
+//             : JSON.stringify(responseObj || resultObj || res || "");
+//         // Pattern 1: URLs with sharepoint and bicep
+//         const bicepUrlPattern1 =
+//           /(https?:\/\/[^\s<"']*sharepoint[^\s<"']*bicep[^\s<"']*)/i;
+//         // Pattern 2: URLs with bicep_templates in the path (even if sharepoint comes after)
+//         const bicepUrlPattern2 =
+//           /(https?:\/\/[^\s<"']*bicep[^\s<"']*sharepoint[^\s<"']*)/i;
+//         // Pattern 3: URLs ending with .zip that contain bicep_templates in path
+//         const bicepZipPattern =
+//           /(https?:\/\/[^\s<"']*bicep[^\s<"']*\.zip[^\s<"']*)/i;
+//         // Pattern 4: SharePoint URLs with .zip extension (common for bicep template downloads)
+//         const sharepointZipPattern =
+//           /(https?:\/\/[^\s<"']*sharepoint[^\s<"']*\.zip[^\s<"']*)/i;
+
+//         let bicepUrlMatch =
+//           responseText.match(bicepUrlPattern1) ||
+//           responseText.match(bicepUrlPattern2) ||
+//           responseText.match(bicepZipPattern) ||
+//           responseText.match(sharepointZipPattern);
+
+//         // Also check demoLink directly if it matches bicep template patterns
+//         if (
+//           demoLink &&
+//           /sharepoint.*bicep|bicep.*sharepoint|\.zip/i.test(demoLink)
+//         ) {
+//           bicepUrlMatch = bicepUrlMatch || [null, demoLink];
+//         }
+
+//         if (bicepUrlMatch) {
+//           // Clean up the URL (remove any trailing characters that might have been captured)
+//           let url = bicepUrlMatch[1];
+//           // Remove any trailing punctuation or closing brackets that might have been captured
+//           url = url.replace(/[.,;:!?)\]}>]+$/, "");
+//           dispatch(setBicepTemplateUrl(url));
+//         } 
+//         // else if (
+//         //   resultObj?.["bicep template"] ||
+//         //   resultObj?.["bicep_template"] ||
+//         //   resultObj?.bicepTemplateUrl
+//         // ) {
+//         //   dispatch(
+//         //     setBicepTemplateUrl(
+//         //       resultObj["bicep template"] ||
+//         //         resultObj["bicep_template"] ||
+//         //         resultObj.bicepTemplateUrl,
+//         //     ),
+//         //   );
+//         // } 
+//         else {
+//           dispatch(setBicepTemplateUrl(null));
+//         }
+
+//         // const resultObj = (apiResponse || {}).result || {};
+//         // if (apiResponse) {
+//         //     const resultObj = apiResponse.result || {};
+
+//         //     let bicepUrlMatch = responseText.match(bicepUrlPattern1) ||
+//         //                         responseText.match(bicepUrlPattern2) ||
+//         //                         responseText.match(bicepZipPattern) ||
+//         //                         responseText.match(sharepointZipPattern);
+
+//         //     if (demoLink && /sharepoint.*bicep|bicep.*sharepoint|\.zip/i.test(demoLink)) {
+//         //         bicepUrlMatch = bicepUrlMatch || [null, demoLink];
+//         //     }
+
+//         //     if (bicepUrlMatch && bicepUrlMatch[1]) {
+//         //         let url = bicepUrlMatch[1].replace(/[.,;:!?)\]}>]+$/, '');
+//         //         dispatch(setBicepTemplateUrl(url));
+//         //     } else if (resultObj['bicep template'] || resultObj['bicep_template'] || resultObj.bicepTemplateUrl) {
+//         //         dispatch(setBicepTemplateUrl(resultObj['bicep template'] || resultObj['bicep_template'] || resultObj.bicepTemplateUrl));
+//         //     } else {
+//         //         dispatch(setBicepTemplateUrl(null));
+//         //     }
+//         // } else {
+//         //     dispatch(setBicepTemplateUrl(null));
+//         // }
+
+//         // Extract first video asset from response for right-panel video player
+//         const responseAssets = responseObj?.assets;
+//         const videoAsset = Array.isArray(responseAssets)
+//           ? responseAssets.find(
+//               (a) => a?.url && (a.type === "video" || isVideoUrl(a.url)),
+//             )
+//           : responseAssets?.url &&
+//               (responseAssets.type === "video" ||
+//                 isVideoUrl(responseAssets.url))
+//             ? responseAssets
+//             : null;
+//         if (videoAsset?.url) {
+//           dispatch(
+//             setResponseVideoAsset({
+//               url: videoAsset.url,
+//               label: videoAsset.label || "Video",
+//             }),
+//           );
+//         } else {
+//           dispatch(setResponseVideoAsset(null));
+//         }
+
+//         // Note: Suggested question extraction has been moved earlier in the code
+//         // (right before setAnswerMessages) to ensure it's set before messages are displayed
+
+//         // Extract next_agent from result.next_agent (new format)
+//         if (res?.result?.next_agent) {
+//           dispatch(setNextAgent(res.result.next_agent));
+//         }
+
+//         // Note: demo_link is now handled in the answerMessages section above
+//         // This section is only for backward compatibility when answerMessages is empty
+//         if (demoLink && answerMessages.length === 0) {
+//           const localRoute = convertDreamArchitecturesUrlToLocalRoute(demoLink);
+//           if (localRoute) {
+//             // Create clickable link with data attribute for React Router navigation
+//             const linkHtml = `<a data-architecture-link="true" style="color: #007baa; text-decoration: underline; cursor: pointer;" href="${localRoute}">View Architecture</a>`;
+//             answerText += `<br/><br/>${linkHtml}`;
+//           } else {
+//             // If conversion failed, use original link
+//             const linkHtml = `<a style="color: #007baa; text-decoration: underline;" href="${demoLink}" target="_blank">View Architecture</a>`;
+//             answerText += `<br/><br/>${linkHtml}`;
+//           }
+//         }
+
+//         // Don't add suggested question as text - it will be shown as a button
+//         if (answerText) {
+//           dispatch(setAnswer(answerText));
+//         }
+
+//         // Keep existing suggested question if new one is not provided
+//         // This allows conversation to continue even if API doesn't provide a new suggested question
+//         // Only update if a new suggested question is provided
+//         // if (suggestedQuestion) {
+//         //   // Already dispatched above, keep it
+//         // }
+//         // Don't clear suggested question here - let it persist so users can continue conversation
+
+//         // Clear sellerResponse and agentResponse if not present (already set above if present)
+//         if (!sellerResponse) {
+//           dispatch(setSellerResponse(null));
+//         }
+//         if (!agentResponse) {
+//           dispatch(setAgentResponse(null));
+//         }
+
+//         // Clear nextAgent if not present in response (already set above if present)
+//         if (!res?.result?.next_agent) {
+//           dispatch(setNextAgent(null));
+//         }
+
+
+
+        
+//         // Extract suggested question FIRST before setting answerMessages
+//         // This ensures it's available when messages are displayed
+//         // Priority: res.suggested_question.label > res.result.suggested_question.label > res.result.suggested_question > legacy formats
+
+
+//         // if (res?.suggested_question?.label) {
+//         //   // New format: root level with label property (e.g., {suggested_question: {label: "...", type: "user_input"}})
+//         //   suggestedQuestion = res.suggested_question.label;
+//         //   dispatch(setSuggestedQuestion(suggestedQuestion));
+//         // } else if (res?.result?.suggested_question?.label) {
+//         //   // New format: inside result with label property
+//         //   suggestedQuestion = res.result.suggested_question.label;
+//         //   dispatch(setSuggestedQuestion(suggestedQuestion));
+//         // } else if (res?.result?.suggested_question) {
+//         //   // Check result.suggested_question first (could be string or object)
+//         //   const suggestedQ = res.result.suggested_question;
+//         //   if (typeof suggestedQ === "string") {
+//         //     suggestedQuestion = suggestedQ;
+//         //   } else if (suggestedQ?.label) {
+//         //     suggestedQuestion = suggestedQ.label;
+//         //   } else if (typeof suggestedQ === "object" && suggestedQ !== null) {
+//         //     // Try to extract from object properties
+//         //     suggestedQuestion =
+//         //       suggestedQ.value ||
+//         //       suggestedQ.text ||
+//         //       suggestedQ.question ||
+//         //       null;
+//         //   }
+//         //   if (suggestedQuestion) {
+//         //     dispatch(setSuggestedQuestion(suggestedQuestion));
+//         //   }
+//         // } else if (res?.suggested_question) {
+//         //   // Check root level suggested_question (could be string or object without label)
+//         //   const suggestedQ = res.suggested_question;
+//         //   if (typeof suggestedQ === "string") {
+//         //     suggestedQuestion = suggestedQ;
+//         //   } else if (suggestedQ?.label) {
+//         //     suggestedQuestion = suggestedQ.label;
+//         //   } else if (typeof suggestedQ === "object" && suggestedQ !== null) {
+//         //     // Try to extract from object properties
+//         //     suggestedQuestion =
+//         //       suggestedQ.value ||
+//         //       suggestedQ.text ||
+//         //       suggestedQ.question ||
+//         //       null;
+//         //   }
+//         //   if (suggestedQuestion) {
+//         //     dispatch(setSuggestedQuestion(suggestedQuestion));
+//         //   }
+//         // } else if (res?.result?.["suggested question"]) {
+//         //   // Legacy format: check if it's an object with label
+//         //   const suggestedQ = res.result["suggested question"];
+//         //   if (typeof suggestedQ === "string") {
+//         //     suggestedQuestion = suggestedQ;
+//         //   } else if (suggestedQ?.label) {
+//         //     suggestedQuestion = suggestedQ.label;
+//         //   }
+//         //   if (suggestedQuestion) {
+//         //     dispatch(setSuggestedQuestion(suggestedQuestion));
+//         //   }
+//         // }
+
+
+
+//         // Handle demo filtering if provided
+//         // Check both top-level and nested result.response locations
+
+// //         const pocs = res?.result?.response?.pocs || res?.pocs || [];
+// //         const industryDemos =
+// //           res?.result?.response?.industryDemos || res?.industryDemos || [];
+// //         const productDemos =
+// //           res?.result?.response?.productDemos || res?.productDemos || [];
+
+// //         if (pocs?.length || industryDemos?.length || productDemos?.length) {
+// //           // Convert IDs to strings for consistent comparison
+// //           const pocsIds = pocs.map((id) => String(id));
+// //           const industryDemosIds = industryDemos.map((id) => String(id));
+// //           const productDemosIds = productDemos.map((id) => String(id));
+
+// //           let filteredPocs = [],
+// //             filteredDemos = [],
+// //             filteredProductDemos = [];
+
+// //           if (pocsIds?.length) {
+// //             filteredPocs = formattedPocs.filter(
+// //               (i) => pocsIds.includes(String(i.id)) && !i.isHidden,
+// //             );
+// //           }
+
+// //           if (industryDemosIds?.length) {
+// //             filteredDemos = formattedDemos.filter(
+// //               (i) => industryDemosIds.includes(String(i.id)) && !i.isHidden,
+// //             );
+// //           }
+
+// //           if (productDemosIds?.length) {
+// //             filteredProductDemos = formattedProductDemos.filter(
+// //               (i) => productDemosIds.includes(String(i.id)) && !i.isHidden,
+// //             );
+// //           }
+
+// //           const filtered = [
+// //             ...filteredProductDemos,
+// //             ...filteredDemos,
+// //             ...filteredPocs,
+// //           ];
+
+// //           const uniqueDemos = Array.from(
+// //             new Set(
+// //               filtered.map((obj) => obj.title.trim().replaceAll("\r\n", "")),
+// //             ),
+// //           ).map((title) => {
+// //             return filtered.find((obj) => obj.title.trim() === title.trim());
+// //           });
+// // console.log("demo")
+// //           dispatch(setFilteredDemos([...uniqueDemos]));
+//         // }
+
+//         // Remove the per-agent dispatches, keep only:             
+// const finalSuggestedQuestion = res?.suggested_question;
+// dispatch(setSuggestedQuestion(finalSuggestedQuestion));
+// dispatch(setAnswerMessages(answerMessages));
+
+//           pendingAnswerMessages.current = answerMessages;
+
+//       })
+//       .catch((err) => {
+//         console.error("Orchestrator API error:", err);
+//         dispatch(setAnswer("Sorry, I encountered an error. Please try again."));
+//       })
+//       .finally(() => {
+//         // dispatch(setFilteredDemosLoading(false));
+//         // dispatch(setFilteredShortsLoading(false));
+//           // Dispatch answerMessages AFTER loading is complete
+//     if (pendingAnswerMessages.current?.length > 0) {
+//       dispatch(setAnswerMessages(pendingAnswerMessages.current));
+//       pendingAnswerMessages.current = null;
+//     }
+    
+//     dispatch(setFilteredDemosLoading(false));
+//     dispatch(setFilteredShortsLoading(false));
+//       });
+//   };
+
+
+      // === Handle video asset for right-panel player ===
+      // const videoAsset =assets?.url
+      // if (videoAsset?.url) {
+      //   dispatch(
+      //     setResponseVideoAsset({
+      //       url: videoAsset.url,
+      //       label: videoAsset.label || "Video",
+      //     })
+      //   );
+      // } else {
+      //   dispatch(setResponseVideoAsset(null));
+      // }
+
+      // === Fallback: set answerText only if answerMessages is empty ===
+      // if (answerMessages.length === 0 && mainAnswer) {
+      //   let answerText = mainAnswer;
+      //   if (agentConnection) {
+      //     answerText += `<br/><br/>${agentConnection}`;
+      //   }
+      //   if (answer2) {
+      //     answerText += `<br/><br/>${answer2}`;
+      //   }
+      //   if (demoLink) {
+      //     const localRoute = convertDreamArchitecturesUrlToLocalRoute(demoLink);
+      //     const linkHtml = localRoute
+      //       ? `<a data-architecture-link="true" style="color: #007baa; text-decoration: underline; cursor: pointer;" href="${localRoute}">View Architecture</a>`
+      //       : `<a style="color: #007baa; text-decoration: underline;" href="${demoLink}" target="_blank">View Architecture</a>`;
+      //     answerText += `<br/><br/>${linkHtml}`;
+      //   }
+      //   dispatch(setAnswer(answerText));
+// }
+
+
+
+//   const searchViaOrchestrator = (text, agentType) => {

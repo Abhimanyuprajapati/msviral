@@ -1,0 +1,551 @@
+.container {
+  //   margin-left: 50px;
+  //   width: calc(100vw - 50px);
+  height: calc(100vh - 50px);
+  overflow: hidden;
+  // background-position: center center;
+  // background-image: url(https://sthealthcareprod001.blob.core.windows.net/webappassets/BKGD_copy.jpg);
+  // background-repeat: no-repeat;
+  // background-size: cover;
+  display: flex;
+  flex-direction: column;
+  background-color: #dfecf5;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.drawer {
+  position: fixed;
+  width: 50px;
+  top: 100px;
+  height: calc(100vh - 150px);
+  // background-image: url('../../../../assets/images/sidebar_bg.png');
+  // background-repeat: no-repeat;
+  // background-size: cover;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  overflow-y: auto;
+  transition: width 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+
+  // Force white background on Ant Design menu
+  :global(.ant-menu) {
+    background: #ffffff !important;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+  }
+
+  :global(.ant-menu-root) {
+    background: #ffffff !important;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+  }
+
+  // Force all SVG icons to be dark gray and consistent size - comprehensive rules
+  :global(svg) {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    flex-shrink: 0;
+  }
+
+  :global(svg *),
+  :global(svg path),
+  :global(svg g),
+  :global(svg circle),
+  :global(svg rect),
+  :global(svg polygon),
+  :global(svg line),
+  :global(svg ellipse),
+  :global(svg use) {
+    fill: #333333 !important;
+    stroke: #333333 !important;
+  }
+
+  // Target react-inlinesvg component
+  :global([class*="inline-svg"]),
+  :global([class*="inline-svg"] svg),
+  :global([class*="inline-svg"] svg *) {
+    fill: #333333 !important;
+    stroke: #333333 !important;
+  }
+
+  & > :global(.ant-menu-item) {
+    // padding-left: 4px !important;
+    border-radius: 0;
+    width: 100%;
+    margin: 0 !important;
+    font-size: 14px !important;
+    color: #333333;
+    background-color: #ffffff !important;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    span {
+      fill: #333333 !important;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+    }
+    
+    // Ensure icon container is properly aligned
+    :global(.ant-menu-item-icon) {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0;
+    }
+
+    // Force SVG icons in menu items to be dark gray and consistent size
+    :global(svg) {
+      width: 20px !important;
+      height: 20px !important;
+      max-width: 20px !important;
+      max-height: 20px !important;
+      flex-shrink: 0;
+    }
+
+    :global(svg path),
+    :global(svg g) {
+      fill: #333333 !important;
+      stroke: #333333 !important;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+    }
+  }
+
+  & > :global(.ant-menu-item.ant-menu-item-active) {
+    background-color: #f0f0f0 !important;
+    color: #333333 !important;
+    border-radius: 0 !important;
+    margin-block: 0px !important;
+
+    :global(svg) {
+      width: 20px !important;
+      height: 20px !important;
+      max-width: 20px !important;
+      max-height: 20px !important;
+      flex-shrink: 0;
+    }
+
+    :global(svg *),
+    :global(svg path),
+    :global(svg g) {
+      fill: #333333 !important;
+      stroke: #333333 !important;
+    }
+  }
+
+  & > :global(.ant-menu-item-selected) {
+    background-color: #e0e0e0 !important;
+    border-radius: 0;
+    margin-block: 0px !important;
+    color: #333333 !important;
+
+    :global(svg) {
+      width: 20px !important;
+      height: 20px !important;
+      max-width: 20px !important;
+      max-height: 20px !important;
+      flex-shrink: 0;
+    }
+
+    :global(svg *),
+    :global(svg path),
+    :global(svg g) {
+      fill: #333333 !important;
+      stroke: #333333 !important;
+    }
+  }
+
+  :global(.ant-menu-item-only-child) {
+    padding-left: 45px !important;
+  }
+
+  :global(.ant-menu-submenu-title) {
+    padding-left: 0px !important;
+    color: #000000;
+    border-radius: 0;
+    background-color: #ffffff !important;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+
+    path,
+    svg,
+    svg path,
+    svg g {
+      fill: #000000 !important;
+      stroke: #000000 !important;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+    }
+  }
+
+  :global(.ant-menu-submenu-open) {
+    background-color: #f5f5f5 !important;
+    color: #000000;
+    margin-block: 0px !important;
+    border-radius: 0;
+
+    :global(svg),
+    :global(svg path),
+    :global(svg g) {
+      fill: #000000 !important;
+      stroke: #000000 !important;
+    }
+  }
+
+  :global(.ant-menu-submenu) {
+    background-color: #ffffff !important;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+
+    :global(.ant-menu-submenu-title) {
+      // padding-left: 24px !important;
+      border-radius: 0;
+      background-color: #ffffff !important;
+      color: #333333;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+
+      path,
+      svg {
+        width: 20px !important;
+        height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        flex-shrink: 0;
+      }
+
+      svg path,
+      svg g {
+        fill: #333333 !important;
+        stroke: #333333 !important;
+        transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+      }
+    }
+  }
+
+  :global(.ant-menu-submenu) {
+    :global(.ant-menu-sub) {
+      background-color: #fafafa !important;
+      color: #333333 !important;
+      margin-block: 0px !important;
+      border-radius: 0;
+
+      :global(.ant-menu-submenu-title) {
+        color: #333333 !important;
+        margin-block: 0px !important;
+        border-radius: 0;
+      }
+    }
+  }
+
+  :global(.ant-menu-sub) {
+    background: #fafafa !important;
+    color: #333333 !important;
+    border-radius: 0;
+    margin-block: 0px !important;
+
+    :global(.ant-menu-item-selected) {
+      background-color: #e0e0e0;
+      color: #333333 !important;
+      font-weight: bold;
+      margin-block: 0px !important;
+      border-radius: 0;
+
+      :global(svg),
+      :global(svg path),
+      :global(svg g) {
+        fill: #333333 !important;
+        stroke: #333333 !important;
+      }
+    }
+
+    :global(.ant-menu-item) {
+      :global(svg) {
+        width: 20px !important;
+        height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        flex-shrink: 0;
+      }
+
+      :global(svg path),
+      :global(svg g) {
+        fill: #333333 !important;
+        stroke: #333333 !important;
+      }
+    }
+  }
+
+  :global(.ant-menu-submenu) {
+    :global(.ant-menu-submenu) {
+      background-color: #ffffff !important;
+
+      :global(.ant-menu-submenu-title) {
+        padding-left: 45px !important;
+        background-color: #ffffff !important;
+        color: #333333;
+
+        path,
+        svg,
+        svg path,
+        svg g {
+          fill: #333333 !important;
+          stroke: #333333 !important;
+        }
+      }
+    }
+  }
+
+  :global(.ant-menu-sub) {
+    color: #333333;
+  }
+
+  :global(.ant-menu-submenu-open) {
+    :global(.ant-menu-submenu-open) {
+      background-color: #f5f5f5 !important;
+      color: #333333 !important;
+      border-radius: 0;
+      margin-block: 0px !important;
+
+      :global(.ant-menu-submenu-title) {
+        background-color: #f5f5f5 !important;
+        color: #333333 !important;
+        margin-block: 0px !important;
+        border-radius: 0;
+      }
+
+      :global(.ant-menu-sub) {
+        background-color: #f0f0f0 !important;
+        border-radius: 0;
+        padding-left: 10px;
+      }
+    }
+  }
+}
+
+.expandedDrawer {
+  :global(.ant-menu-item),
+  :global(.ant-menu-submenu-title) {
+    padding-top: 6px !important;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .container {
+    margin-left: 0;
+    width: 100%;
+    height: calc(100vh - 50px);
+  }
+}
+
+.k-drawer-link {
+  padding: 11px;
+  color: #333333;
+
+  &:hover {
+    background-color: unset;
+    color: #333333;
+  }
+}
+
+kendo-drawer {
+  background: #ffffff;
+}
+
+kendo-drawer-content {
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+}
+
+.left-icon {
+  position: absolute;
+  bottom: 8px;
+  left: 14px;
+  color: #333333;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+::ng-deep .k-button-flat-primary {
+  color: #38aac8 !important;
+}
+
+::ng-deep .k-loader-primary {
+  color: #38aac8 !important;
+}
+
+// Hamburger menu button at the top
+.hamburgerToggle {
+  position: fixed !important;
+  top: 50px;
+  left: 0;
+  color: #333333;
+  font-size: 22px !important;
+  cursor: pointer;
+  z-index: 1001;
+  padding: 12px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  border-right: 1px solid #e0e0e0;
+  border-radius: 0;
+  transition: all 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+  width: 50px;
+  height: 50px;
+  
+  &:hover {
+    background-color: #f5f5f5;
+  }
+  
+  :global(svg) {
+    width: 24px;
+    height: 24px;
+    
+    path {
+      fill: #333333 !important;
+      stroke: #333333 !important;
+    }
+  }
+}
+
+// When sidebar is expanded, hamburger button stays at left edge
+.hamburgerExpanded {
+  left: 0 !important;
+}
+
+.drawerItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.svgIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 4px;
+  padding-right: 8px;
+}
+
+.parentItem {
+  color: #333333 !important;
+  font-weight: bold;
+}
+
+.selectedParentItem {
+  background-color: #e0e0e0 !important;
+  color: #333333 !important;
+  font-weight: bold;
+
+  path {
+    fill: #333333;
+  }
+
+  &:hover {
+    background-color: #e0e0e0;
+    color: #333333;
+    font-weight: bold;
+  }
+}
+
+.visibleItem {
+  background-color: #fafafa !important;
+  color: #333333 !important;
+
+  &:hover {
+    color: #333333 !important;
+    background-color: #f0f0f0 !important;
+    font-weight: bold;
+  }
+}
+
+.selectedItem {
+  background-color: #e0e0e0 !important;
+  color: #333333;
+  margin-block: 0px !important;
+
+  &:hover {
+    background-color: #e0e0e0 !important;
+    margin-block: 0px !important;
+    color: #333333;
+  }
+}
+
+.selectedChildItem {
+  color: #333333 !important;
+  background-color: #e0e0e0 !important;
+  font-weight: bold;
+}
+
+.subChildItem {
+  background-color: #f5f5f5 !important;
+  color: #333333 !important;
+}
+
+.selectedSubChildItem {
+  color: #333333 !important;
+  background-color: #e0e0e0 !important;
+  font-weight: bold;
+}
+
+.filterBtn {
+  background-color: #f5f5f5;
+  color: #000000;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 17px;
+  height: 40px;
+  width: 100%;
+
+  &:active,
+  &:focus,
+  &:hover {
+    background-color: #e0e0e0;
+    color: #000000;
+  }
+
+  span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+
+    & > div {
+      display: flex;
+
+      align-items: center;
+      gap: 8px;
+    }
+  }
+}
+
+.filterContainer {
+  position: absolute;
+  bottom: 16px;
+  left: 12px;
+  width: 226px;
+
+  & > div {
+    margin-top: 8px;
+    padding: 8px;
+    padding-top: 0;
+  }
+}
+.ant-menu-inline
+  .ant-menu-sub.ant-menu-inline
+  > .ant-menu-submenu
+  > .ant-menu-submenu-title {
+  height: 40px;
+  line-height: 40px;
+  list-style-position: inside;
+  list-style-type: disc;
+  margin-block: 0px !important;
+}
+.ant-menu-submenu-title {
+  margin-block: 0px !important;
+}
+
+

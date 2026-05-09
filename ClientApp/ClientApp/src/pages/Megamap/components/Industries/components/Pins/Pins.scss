@@ -1,0 +1,133 @@
+.pin {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  border: 0 none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translate(-35%, -50%);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+
+  span {
+    display: inline-block;
+    width: 1.25vw;
+    height: 1.25vw;
+
+    &:focus {
+      outline: 0 none;
+    }
+
+    img {
+      width: 1.25vw;
+      height: 1.25vw;
+    }
+  }
+}
+
+.Popover {
+  &.demo-popover[style] {
+    z-index: 13;
+  }
+  &.demo-popover {
+    &:hover {
+      z-index: 15;
+    }
+  }
+
+  .Popover-tip {
+    fill: white;
+  }
+}
+
+.pin-0-0 {
+  top: 8% !important;
+  left: 50vw !important;
+}
+
+.pin-0-1 {
+  top: 50% !important;
+  left: 38vw !important;
+}
+
+.pin-0-2 {
+  top: 8% !important;
+  left: 54vw !important;
+}
+
+.pin-0-3 {
+  top: 8% !important;
+  left: 49vw !important;
+}
+
+.pin-0-4 {
+  top: 30% !important;
+  left: 37vw !important;
+}
+
+.pin-0-5 {
+  top: 10% !important;
+  left: 25vw !important;
+}
+
+.pin-0-6 {
+  top: 8% !important;
+  left: 54vw !important;
+}
+
+.pin-0-7 {
+  top: 8% !important;
+  left: 54vw !important;
+}
+
+.pin-0-8 {
+  top: 8% !important;
+  left: 54vw !important;
+}
+
+.pin-1-0 {
+  top: 32vh !important;
+  left: 63vw !important;
+}
+
+.pin-1-1 {
+  top: 55vh !important;
+  left: 43vw !important;
+}
+
+.pin-1-2 {
+  top: 32vh !important;
+  left: 63vw !important;
+}
+
+.pin-1-3 {
+  top: 18vh !important;
+  left: 68vw !important;
+}
+
+.pin-1-4 {
+  top: 32vh !important;
+  left: 50vw !important;
+}
+
+.pin-1-5 {
+  top: 32vh !important;
+  left: 63vw !important;
+}
+
+.pin-1-6 {
+  top: 17vh !important;
+  left: 58vw !important;
+}
+
+.pin-1-7 {
+  top: 17vh !important;
+  left: 58vw !important;
+}
+
+.pin-1-8 {
+  top: 17vh !important;
+  left: 58vw !important;
+}

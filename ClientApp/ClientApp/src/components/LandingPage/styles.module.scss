@@ -1,0 +1,207 @@
+.container {
+  background-color: #eaf5ff;
+  background-size: cover;
+  padding: 4% 1% 1% 1%;
+  width: 100%;
+  height: 100%;
+  font-family: "Segoe UI";
+}
+
+.mapWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+}
+
+.mapImage {
+  width: 100%;
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
+.card {
+  position: absolute;
+  width: 354px;
+  max-height: 400px;
+  background-color: #bde0ff;
+  border: 2px solid #0078d4;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 0 5px rgba(0, 120, 212, 0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 4px 0 #2579c6;
+}
+
+.cardContentScroll {
+  overflow-y: auto;
+  max-height: 320px;
+  padding-right: 4px;
+  background-color: #ffffff;
+  box-shadow: 0 0 4px 0 #2579c6;
+  border: 0.29px solid #dfdfdf;
+  border-radius: 10px;
+  padding: 6px;
+  margin-top: 3px;
+  
+  scrollbar-width: thin;
+  scrollbar-color: #0078d4 #f0f0f0;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #0078d4;
+    border-radius: 4px;
+    
+    &:hover {
+      background: #005a9e;
+    }
+  }
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 8px;
+  background: #fff;
+  padding: 4px;
+  border-radius: 5px;
+}
+
+.toggleIcon {
+  width: 13px;
+  height: 13px;
+  cursor: pointer;
+}
+
+.cardTitle {
+  font-size: 14px !important;
+  color: #002d51;
+  font-weight: bolder !important;
+  margin: 7px;
+  font-family: "Segoe UI";
+  text-transform: uppercase;
+  margin-top: 0px;
+}
+
+.subLabel {
+  font-size: 12px;
+  font-weight: 400;
+  color: #1e1e1e;
+}
+
+.chapterName {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 0px 0px 0px 5px;
+  cursor: pointer;
+  border-bottom: 1px solid rgb(223, 223, 223);
+  font-size: 10px;
+
+  p {
+    margin: 3px;
+  }
+
+  &:hover {
+    .chapterTitle {
+      color: #1588e2;
+    }
+  }
+
+  &:hover .chapterText {
+    border-bottom: 1px solid #1588e2;
+    color: #1588e2;
+  }
+}
+
+.chapterIcon {
+  width: 16px;
+  height: 16px;
+  transition: all 0.3s ease;
+}
+
+.chapterName:hover .chapterIcon {
+  content: url("https://sttechexperiencesassets.blob.core.windows.net/techexperience/Next_Button_hover.png");
+}
+
+.chapterTitle,
+.labelName {
+  font-weight: bold;
+  font-size: 12px;
+  color: #001627;
+  border-bottom: 1px solid rgb(223, 223, 223);
+  cursor: pointer;
+}
+
+.level3Style {
+  font-weight: bold;
+  font-size: 12px;
+  color: #001627;
+  border-bottom: 1px solid rgb(223, 223, 223);
+  cursor: pointer;
+}
+
+.chapterTitle {
+  margin-right: 5px;
+}
+
+.chapterText {
+  margin: 0;
+}
+
+.snackableMapWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+}
+
+.popupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popupContent {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 500px;
+  text-align: center;
+}
+
+.agreeButton {
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 20px;
+
+  &:hover {
+    background-color: #005a9e;
+  }
+}
+

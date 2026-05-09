@@ -1,0 +1,14 @@
+.login {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  background-image: url('https://megamap.azureedge.net/megamap/megamap_login_bg.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}

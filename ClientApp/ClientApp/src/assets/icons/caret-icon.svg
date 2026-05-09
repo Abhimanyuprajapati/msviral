@@ -1,0 +1,11 @@
+<svg id="FG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23.18 39.3">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0078d7;
+      }
+    </style>
+  </defs>
+  <title>IoTMap</title>
+  <polygon class="cls-1" points="3.54 39.3 0 35.76 16.11 19.65 0 3.54 3.54 0 23.18 19.65 3.54 39.3"/>
+</svg>

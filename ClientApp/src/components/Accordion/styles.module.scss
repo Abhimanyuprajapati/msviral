@@ -1,0 +1,41 @@
+.accordionHeader {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid #013164;
+  margin-bottom: 8px;
+
+  & > div {
+    font-weight: 700;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    // position: absolute;
+    // right: 0;
+    // top: 0;
+    color: #013164;
+    margin-bottom: 6px;
+    transform: rotate(-90deg);
+  }
+}
+
+.rotate {
+  svg {
+    margin-bottom: 0;
+    margin-top: 6px;
+    transform: rotate(90deg);
+  }
+}
+
+.accordion {
+  background-color: #d8f1f7;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

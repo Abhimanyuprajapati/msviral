@@ -1,0 +1,257 @@
+.container {
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100%;
+
+  h2 {
+    color: #0078d4;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .selectedSubmenu {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #0078d4;
+    
+    p {
+      margin: 0;
+      font-size: 16px;
+      color: #333333;
+      
+      strong {
+        color: #0078d4;
+        font-weight: 600;
+      }
+    }
+  }
+
+  p {
+    color: #666666;
+    font-size: 14px;
+  }
+
+  .resourceContent {
+    height: 100%;
+  }
+
+  .mapContainer {
+    margin: 10px;
+    overflow: auto;
+  }
+
+  .mapImageDemo {
+    width: auto;
+    height: calc(100vh - 200px);
+    overflow: auto;
+    object-fit: cover;
+  }
+
+  /* Zoom controls */
+  .zoomControls {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  .zoomButton {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    &:hover {
+      background: #0078d4;
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  /* Link icon overlay styles */
+  .linkIconOverlay {
+    position: absolute;
+    top: 73px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 120, 212, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    
+    /* Subtle pulse animation to draw attention */
+    animation: subtlePulse 2s infinite;
+    
+    &:hover {
+      background: rgba(0, 120, 212, 1);
+      transform: scale(1.15) rotate(12deg);
+      box-shadow: 0 4px 16px rgba(0, 120, 212, 0.4);
+      border-color: rgba(255, 255, 255, 0.4);
+      animation: none; /* Stop pulsing on hover */
+    }
+    
+    &:active {
+      transform: scale(0.95) rotate(8deg);
+    }
+  }
+
+  @keyframes subtlePulse {
+    0%, 100% {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(0, 120, 212, 0.4);
+    }
+    50% {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 0 8px rgba(0, 120, 212, 0);
+    }
+  }
+
+  .linkIcon {
+    width: 22px;
+    height: 22px;
+    color: white;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  }
+
+  .linkIconOverlay:hover .linkIcon {
+    transform: rotate(-12deg) scale(1.1);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  }
+
+  .liveButton,
+  .copyButton,
+  .filledLiveButton,
+  .actionButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #fff;
+    color: #0078d4;
+    border: 1px solid #b6d4f6;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.controlButton {
+  padding: 8px 16px;
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #106ebe;
+  }
+
+  &:active {
+    background-color: #005a9e;
+  }
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #106ebe;
+  }
+
+  &:active {
+    background-color: #005a9e;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .title {
+    font-size: 20px;
+  }
+  
+  .controls,
+  .actionButtons {
+    gap: 10px;
+  }
+  
+  .controlButton,
+  .actionButton {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}

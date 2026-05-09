@@ -1,0 +1,19 @@
+<svg id="FG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77.07 77.07">
+  <defs>
+    <style>
+      .slider-1 {
+        fill: #333;
+        opacity: 0.8;
+      }
+
+      .slider-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <title>IoTMap</title>
+  <g>
+    <circle class="slider-1" cx="38.54" cy="38.54" r="38.54"/>
+    <polygon class="slider-2" points="32.9 56.37 29.75 53.22 44.44 38.54 29.75 23.85 32.9 20.71 50.73 38.54 32.9 56.37"/>
+  </g>
+</svg>

@@ -1,0 +1,97 @@
+.videoContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 0fr;
+  gap: 16px;
+}
+
+.vCard {
+  font-weight: bolder;
+  position: relative;
+}
+
+.videoWithTranscriptContainer {
+  background-color: white;
+  border-radius: 25px;
+  margin-bottom: 12px;
+  position: relative;
+  display: flex;
+  gap: 12px;
+
+  & > div {
+    flex: 1;
+
+    &:last-child {
+      padding-left: 12px;
+      border-left: 1px solid rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.iframeVideoContainer {
+  height: 460px;
+}
+
+.transcriptContainer {
+  height: 460px;
+  overflow-y: auto;
+}
+
+.transcript {
+  display: flex;
+  gap: 12px;
+  font-weight: normal;
+  margin: 4px 0;
+  padding: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+}
+
+.timestamp {
+  background-color: rgba(0, 0, 0, 0.05);
+  height: min-content;
+  padding: 2px 4px;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.title {
+  margin-top: 12px;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  // width: 300px; /* Adjust the width as needed */
+}
+
+.closeIcon {
+  position: absolute;
+  top: -32px;
+  right: 8px;
+  cursor: pointer;
+  z-index: 99;
+}
+
+.header {
+  color: #7033bc;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+@media screen and (max-width: 1400px) {
+  .videoContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .iframeVideoContainer {
+    height: 360px;
+  }
+
+  .transcriptContainer {
+    height: 360px;
+    overflow-y: auto;
+  }
+}

@@ -1,0 +1,41 @@
+.container {
+  width: calc(100% - 40px); // Account for left and right margins
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  
+  &.withChatbot {
+    padding-right: 428px; // 400px chatbot width + 24px right margin + 24px spacing - 20px (already in margin)
+  }
+}
+
+.videoContent {
+  width: 100%;
+  height: 100%;
+}
+
+.videoContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  
+  :global(.container) {
+    width: 100%;
+    height: 100%;
+  }
+  
+  :global(.videoWrapper) {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Responsive design
+@media screen and (max-width: 1200px) {
+  .container {
+    &.withChatbot {
+      padding-right: 0;
+    }
+  }
+}
+

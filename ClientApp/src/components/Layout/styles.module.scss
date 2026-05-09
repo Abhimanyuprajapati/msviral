@@ -1,0 +1,151 @@
+.container {
+  margin-left: 50px;
+  width: calc(100vw - 50px);
+  height: calc(100vh - 50px);
+  overflow: hidden;
+  // background-position: center center;
+  // background-image: url(https://sthealthcareprod001.blob.core.windows.net/webappassets/BKGD_copy.jpg);
+  // background-repeat: no-repeat;
+  // background-size: cover;
+  display: flex;
+  flex-direction: column;
+  background-color: #dfecf5;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.sidebarContainer {
+  // background-image: url('../../assets/images/sidebar_bg.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: calc(100% - 50px);
+  width: 250px;
+  position: absolute;
+  transition: width 0.3s ease;
+}
+
+.toolbar {
+  width: max-content;
+  position: absolute;
+  top: 60px;
+  left: 0px;
+  z-index: 1;
+  height: 40px;
+}
+
+.toggleBtn {
+  outline: none !important;
+  border: unset !important;
+  box-shadow: none !important;
+
+  &:focus,
+  &:active,
+  &:hover {
+    box-shadow: none !important;
+    outline: none !important;
+    border: unset !important;
+  }
+}
+
+.sidebarContainer.collapsed {
+  width: 50px; // ✅ When collapsed
+}
+
+.container {
+  // padding: 20px;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+// .layout {
+//   height: 100vh;
+//   width: 100vw;
+//   display: flex;
+//   position: relative;
+//   overflow: hidden;
+
+//   .aside {
+//     flex-shrink: 0;
+//     height: 100%;
+//   }
+
+//   .main {
+//     flex-grow: 1;
+//     height: 100%;
+//     overflow: hidden;
+//   }
+// }
+
+// .wrapper {
+//   display: flex;
+//   align-items: center;
+//   width: 100%;
+//   flex-direction: column;
+// }
+
+// .wrapper-top {
+//   width: unset;
+//   height: unset;
+// }
+
+// .search-container {
+//   margin: 0 auto;
+//   margin-left: 465px;
+//   margin-top: 18px;
+//   // margin-top: 175px;
+//   // position: absolute;
+//   // top: 25%;
+//   // left: 50%;
+//   position: absolute;
+//   // left: 50%;
+//   // transform: translateX(-50%);
+//   z-index: 2;
+//   // transform: translate(-50%, -25%);
+//   display: inline-block;
+//   position: relative;
+// }
+
+// @media screen and (max-width: 1600px) {
+//   .search-container {
+//     margin-left: 425px;
+//   }
+// }
+
+// .search-container-top {
+//   margin-top: 25px;
+//   margin-left: 425px;
+//   // top: 30px;
+//   // left: 550px;
+//   // transform: unset;
+// }
+
+// .search {
+//   width: 45vw;
+//   border-radius: 25px;
+//   color: white;
+//   background-color: #1f2739;
+//   padding: 10px;
+//   padding-left: 18px;
+//   border: 1px solid #fff;
+//   outline: none;
+
+//   &::placeholder {
+//     color: white;
+//     opacity: 1;
+//   }
+
+//   &:-ms-input-placeholder {
+//     color: white;
+//   }
+
+//   &::-ms-input-placeholder {
+//     color: white;
+//   }
+// }
+
+// .search-icon {
+//   position: absolute;
+//   right: 0px;
+//   top: 55%;
+//   transform: translateY(-50%);
+//   cursor: pointer;
+// }
